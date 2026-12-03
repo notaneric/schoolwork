@@ -187,7 +187,7 @@ E = [
 ]
 for o, n in E:
     t = once(t, o, n)
-t = once(t, "const norm = s => String(s).trim().toLowerCase().replace(/[\\s\\-‐-―−_]/g, '').replace(/\\.$/, '');", "// a minus sign that starts a number (-233, 10^-23) is kept, so a sign or exponent slip is marked wrong;\n// a hyphen inside a word or name (carbon-12, Cu-63) is still dropped\nconst norm = s => String(s).trim().toLowerCase().replace(/(^|[^a-z0-9])[-−](?=\\d)/g, '$1\\u0001').replace(/[\\s\\-‐-―−_]/g, '').replace(/\\u0001/g, '-').replace(/\\.$/, '');")
+t = once(t, "const norm = s => String(s).trim().toLowerCase().replace(/[\\s\\-‐-―−_]/g, '').replace(/\\.$/, '');", "// a minus sign that starts a number (-233, 10^-23, or the exponent in 7.00e-3) is kept, so a sign or exponent slip is marked wrong;\n// a hyphen inside a word or name (carbon-12, Cu-63) is still dropped, and × counts as x (6.022 × 10^23)\nconst norm = s => String(s).trim().toLowerCase().replace(/×/g, 'x').replace(/(^|[^a-z0-9]|\\de)[\\-‐-―−](?=\\d)/g, '$1\\u0001').replace(/[\\s\\-‐-―−_]/g, '').replace(/\\u0001/g, '-').replace(/\\.$/, '');")
 m = re.findall(r'<small>/(\d+)</small>', t)
 assert m == ['48'], m
 t = once(t, '<small>/48</small>', f'<small>/{37 * 3}</small>')

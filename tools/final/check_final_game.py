@@ -1,6 +1,7 @@
-"""Play-through checks for chem1211-final-game.html (cloned from tools/exam3/check_exam3_game.py).
+r"""Play-through checks for chem1211-final-game.html (cloned from tools/exam3/check_exam3_game.py).
 
-Usage: python tools/final/check_final_game.py <page.html> <screenshot dir> [--only-lock] [--http]
+Usage: python tools/final/check_final_game.py <page.html> <screenshot dir> [--typed N] [--only-lock] [--http]
+(--typed N is the exact typed-question count from the contract's summary line.)
 (--http serves the page from a local server so the YouTube embed path runs; without it the page is a
 file:// URL and the checker expects the video to open on YouTube in a new tab instead.)
 Covers: open access (all 37 levels and the boss open on a fresh start, any level playable in any
@@ -10,11 +11,14 @@ order), XP math, the second-try flow, typed answers driven by the page's own che
 
 Failing controls (each must FAIL on the named checks; the first two restore the old gating, the
 third drops the closing-parenthesis subscript rule and must fail the subify checks, the fourth
-restores the old minus-stripping norm and must fail the typed Avogadro and -40 °C cases):
+restores the old minus-stripping norm and must fail the typed Avogadro, -40 °C, 0.9338 and HCl cases).
+Run each with --only-lock and the real --typed count, so the only failures left are the named ones.
+The python lines are for bash: single quotes keep $1 from being expanded, and each asserts it changed the page.
   sed 's/const unlocked = () => true;/const unlocked = n => n === 1;/' page.html > mutant.html
   sed 's/const bossUnlocked = () => true;/const bossUnlocked = () => false;/' page.html > mutant2.html
-  python -c "import sys;s=open(sys.argv[1],encoding='utf-8').read();open(sys.argv[2],'w',encoding='utf-8').write(s.replace(\".replace(/\\)(\\d+)/g, ')<sub>$1</sub>')\", ''))" page.html mutant3.html
-  python tools/final/check_final_game.py mutant.html <dir> --only-lock
+  python -c 'import sys;s=open(sys.argv[1],encoding="utf-8").read();t=s.replace(".replace(/\\)(\\d+)/g, \x27)<sub>$1</sub>\x27)","");assert t!=s;open(sys.argv[2],"w",encoding="utf-8").write(t)' page.html mutant3.html
+  python -c 'import re,sys;s=open(sys.argv[1],encoding="utf-8").read();t=re.sub(r"const norm = .*;",lambda m:"const norm = s => String(s).trim().toLowerCase().replace(/[\\s\\-‐-―−_]/g, \x27\x27).replace(/\\.$/, \x27\x27);",s,count=1);assert t!=s;open(sys.argv[2],"w",encoding="utf-8").write(t)' page.html mutant4.html
+  python tools/final/check_final_game.py mutant.html <dir> --only-lock --typed N
 """
 import pathlib
 import re
@@ -198,8 +202,14 @@ with sync_playwright() as p:
         'Empirical formula, as CxHyOz': (['C4H8O', 'c4h8o'], ['C4H8O2', 'C2H4O']),
         'Name the ion OH': (['hydroxide', 'Hydroxide ion'], ['hydroxyl', 'hydronium']),
         # control: the old norm stripped every minus sign and accepted both wrong answers below
-        'Write Avogadro': (['6.022 x 10^23', '6.022x10^23'], ['6.022 x 10^-23', '6.022 x 10^22']),
+        'Write Avogadro': (['6.022 x 10^23', '6.022x10^23', '6.022 × 10^23'], ['6.022 x 10^-23', '6.022 x 10^22']),
         'What is -40 °C in kelvin': (['233', '233 K'], ['-233', '313']),
+        # scientific notation passes with the same sig figs and sign; a sign or sig-fig slip does not
+        'Round 0.9338429': (['0.9338', '9.338 x 10^-1'], ['0.934', '9.338 x 10^1']),
+        'How many mol of HCl are in 35.0 mL': (['0.00700', '7.00 x 10^-3 mol', '0.00700 moles of HCl'], ['0.0070', '7.00 x 10^3', '7.0 x 10^-3 mol']),
+        # spelled-out units and numbers pass, as in units 1 to 4; a wrong count, unit or sig fig does not
+        'How many O atoms are shown by 2 Al2(SO4)3': (['24 oxygen atoms', 'twenty-four'], ['12', '24 S atoms']),
+        'What volume, in mL, of 0.250 M NaOH': (['40.0 milliliters', '4.00 x 10^1 mL'], ['40', '4.0 x 10^1 mL', '40.0 L']),
     }
     for key, (acc, rej) in cases.items():
         idx = [i for i in typed if key in Q[i]['q']]

@@ -98,7 +98,7 @@
   <div class="box">
     <h2>Shapes</h2>
     <ul class="pts">
-      <li>s orbitals are spheres. Every shell has one.</li>
+      <li>s orbitals are spheres with one orientation, because l = 0 allows only ml = 0. Every shell has one.</li>
       <li>p orbitals are dumbbells. The three point along x, y and z at right angles to each other. Each has one nodal plane through the nucleus, where the electron is never found.</li>
       <li>d orbitals are mostly cloverleaves, and f orbitals are more complex.</li>
       <li>An orbital plot encloses the region where the electron is found 90% of the time.</li>
@@ -115,7 +115,7 @@
       <li>Hund: spread electrons over the orbitals in a subshell with the same spin before pairing any.</li>
       <li>Why 4s before 3d, and 2s before 2p: s electrons penetrate closer to the nucleus, so they are shielded less. They feel a larger Zeff and sit lower in energy. Zeff = Z - S.</li>
     </ul>
-    <p class="note">Noble-gas notation: Ca is [Ar]4s^2 and S is [Ne]3s^2 3p^4. The noble gas stands for all the core electrons.</p>
+    <p class="note">Noble-gas notation: Ca is [Ar]4s^2 and S is [Ne]3s^2 3p^4. The noble gas stands for the electrons up to that noble gas. For Ca and S that is every core electron, but in Ge ([Ar]3d^10 4s^2 4p^2) the filled 3d^10 is core too, so Ge has 18 + 10 = 28 core electrons.</p>
   </div>
   <div class="box">
     <h2>Ions, magnetism, valence and core</h2>
@@ -130,8 +130,8 @@
   <div class="box">
     <h2>Reading a configuration</h2>
     <ul class="pts">
-      <li>The last term names the element: [Kr]5s^2 4d^10 5p^3 is row 5, p block, third column, so Sb.</li>
-      <li>Count unpaired electrons from the last subshell: nitrogen 2p^3 has 3, oxygen 2p^4 has 2.</li>
+      <li>In filling order the last term usually names the element: [Kr]5s^2 4d^10 5p^3 is row 5, p block, third column, so Sb. It fails for Cr ([Ar]4s^1 3d^5 reads as Mn) and Cu ([Ar]4s^1 3d^10 reads as Zn), and Dr. Meyers often writes d-block atoms in shell order, with the s term last ([Ar]3d^5 4s^2 is Mn, not Ca). Adding up the electrons always works: 18 + 5 + 2 = 25 is Mn, and 18 + 1 + 5 = 24 is Cr.</li>
+      <li>Count unpaired electrons in every partly filled subshell: nitrogen 2p^3 has 3 and oxygen 2p^4 has 2, but Fe ([Ar]3d^6 4s^2) has 4, all in 3d, and Cr ([Ar]3d^5 4s^1) has 6. The last subshell written is not always where the unpaired electrons are.</li>
     </ul>
     <p class="note">Traps: skipping the 3d^10 in Ge through Br, and removing d electrons before s when making a cation.</p>
   </div>
@@ -152,6 +152,7 @@
       </table>
     </div>
     <p class="note">Size and metallic character grow toward the bottom left. Ionization energy grows toward the top right. Zeff rises across a period and pulls the same shell in. Down a group the outer orbital is bigger and farther away.</p>
+    <p class="note">Electron affinity is the energy change when a gaseous atom gains an electron. On Dr. Meyers' slide, a more negative value means a greater attraction for the extra electron.</p>
   </div>
   <div class="box">
     <h2>Ions and successive ionization energy</h2>
@@ -205,6 +206,7 @@
       <li>Atom: one neutral atom, such as He. Monatomic ion: one atom with a charge, such as Cl^-.</li>
       <li>Polyatomic ion: a charged group of bonded atoms, such as NO3^-.</li>
       <li>Molecule: atoms joined by covalent bonds, such as O2, N2 or H2O. Compound: two or more elements, ionic (NaCl) or molecular (CO2).</li>
+      <li>Seven elements exist as diatomic molecules: H2, N2, O2, F2, Cl2, Br2 and I2 (memory aid: BrINClHOF). Phosphorus is P4 and sulfur is S8.</li>
     </ul>
   </div>
 </template>
@@ -285,6 +287,6 @@
       <li>Metal present: ionic, so MgO is magnesium oxide and Al2O3 is aluminum oxide.</li>
       <li>Two nonmetals: molecular, so N2O3 is dinitrogen trioxide.</li>
     </ul>
-    <p class="note">The textbook also uses Stock names like phosphorus(V) chloride. On his exam, use the prefix style he teaches.</p>
+    <p class="note">The textbook names molecular compounds with prefixes too (PCl5 is phosphorus pentachloride). Roman numerals are only for metal cations.</p>
   </div>
 </template>
