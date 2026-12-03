@@ -804,7 +804,7 @@
     <h2>Valence electrons</h2>
     <ul class="pts">
       <li>A main-group atom has as many valence electrons as its group A number: Li 1, Mg 2, B 3, C 4, N 5, O 6, F 7, Ne 8. Helium has 2.</li>
-      <li>A Lewis symbol shows each valence electron as a dot around the element symbol. Dr. Meyers draws boron as one pair plus one single dot (2s^2 2p^1).</li>
+      <li>A Lewis symbol shows each valence electron as a dot around the element symbol. Dr. Meyers draws boron as three single dots, one on each of three sides (Chapter 4 Part 2 worksheet key, #1).</li>
     </ul>
   </div>
   <div class="box">
@@ -1999,7 +1999,7 @@ const Q = [
   { lv: 16, t: 'mc', boss: true, q: 'What is the formula of diboron trioxide?', a: ['B2O3', 'B3O2', 'BO3', 'B2O'], why: 'Di- is 2 B and tri- is 3 O. B3O2 swaps the counts, BO3 drops the di-, and B2O would be diboron monoxide.' },
 
   { lv: 17, t: 'mc', q: 'How many valence electrons does a neutral sulfur atom have?', a: ['6', '16', '4', '2'], why: 'S is in group 6A, so it has 6 valence electrons (3s^2 3p^4). 16 is its atomic number.' },
-  { lv: 17, t: 'mc', q: 'How many dots go around B in the Lewis symbol of a boron atom?', a: ['3', '5', '2', '8'], why: 'Boron is in group 3A, so 3 valence electrons. Dr. Meyers draws one pair and one single dot.' },
+  { lv: 17, t: 'mc', q: 'How many dots go around B in the Lewis symbol of a boron atom?', a: ['3', '5', '2', '8'], why: 'Boron is in group 3A, so 3 valence electrons. Dr. Meyers draws them as three single dots, one on each of three sides (Chapter 4 Part 2 worksheet key, #1).' },
   { lv: 17, t: 'mc', q: 'Which is the Lewis structure of the lithium ion?', a: ['[Li]^+ with no dots', 'Li with one dot', '[Li]^+ with eight dots', '[Li]^- with two dots'], why: 'Li gives up its one valence electron. Nothing is left to show, so it is written [Li]^+ with no dots.' },
   { lv: 17, t: 'mc', q: 'How many dots surround N in the Lewis structure of the nitride ion, N^3-?', a: ['8', '5', '3', '2'], why: 'N has 5 valence electrons and gains 3, giving 8. The ion goes in brackets with 3- outside.' },
   { lv: 17, t: 'mc', q: 'How is the Lewis structure of NaCl drawn?', a: ['[Na]^+ and [Cl]^- as separate bracketed ions, with 8 dots on Cl', 'Na-Cl with a single bond line', 'Na=Cl with a double bond', 'One neutral NaCl unit sharing 8 dots'], why: 'NaCl is ionic. The electron is transferred, not shared, so there is no bond line.' },
@@ -2007,9 +2007,9 @@ const Q = [
   { lv: 17, t: 'mc', q: 'A lone pair is', a: ['Two valence electrons that stay on one atom', 'Two electrons shared between two atoms', 'Any electron in an inner shell', 'A single unpaired electron'], why: 'A bonding pair is shared and drawn as a line. A lone pair belongs to one atom and is drawn as two dots.' },
   { lv: 17, t: 'mc', q: 'How many bonding pairs and lone pairs does water have?', a: ['2 bonding pairs and 2 lone pairs on O', '2 bonding pairs and no lone pairs', '4 bonding pairs and 2 lone pairs', '1 bonding pair and 3 lone pairs'], why: '8 valence electrons. The two O-H bonds use 4, and the other 4 sit on O as 2 lone pairs.' },
   { lv: 17, t: 'mc', q: 'In a neutral molecule, nitrogen usually makes how many bonds?', a: ['3', '4', '2', '5'], why: 'N has 5 valence electrons and needs 3 more for an octet: 3 bonds plus 1 lone pair, as in NH3.' },
-  { lv: 17, t: 'type', q: 'How many bonds does carbon usually make in a neutral molecule?', ans: '4', re: '^(4|four)$', why: 'C has 4 valence electrons and needs 4 more: 4 bonds and no lone pairs, as in CH4.' },
-  { lv: 17, t: 'type', q: 'How many bonds does sulfur usually make in a neutral molecule?', ans: '2', re: '^(2|two)$', why: 'S, like O, has 6 valence electrons and needs 2 more (Chapter 4 Part 2 worksheet, #2).' },
-  { lv: 17, t: 'type', q: 'How many dots surround Mg in the Lewis structure of the Mg^2+ ion?', ans: '0', re: '^(0|zero|none)$', why: 'Mg gives up both valence electrons, so [Mg]^2+ shows no dots.' },
+  { lv: 17, t: 'type', q: 'How many bonds does carbon usually make in a neutral molecule?', ans: '4', re: '^(4|four)(bonds?)?$', why: 'C has 4 valence electrons and needs 4 more: 4 bonds and no lone pairs, as in CH4.' },
+  { lv: 17, t: 'type', q: 'How many bonds does sulfur usually make in a neutral molecule?', ans: '2', re: '^(2|two)(bonds?)?$', why: 'S, like O, has 6 valence electrons and needs 2 more (Chapter 4 Part 2 worksheet, #2).' },
+  { lv: 17, t: 'type', q: 'How many dots surround Mg in the Lewis structure of the Mg^2+ ion?', ans: '0', re: '^(0|zero|none|no)(dots?)?$', why: 'Mg gives up both valence electrons, so [Mg]^2+ shows no dots.' },
 
   { lv: 18, t: 'mc', q: 'Sulfate is', a: ['SO4^2-', 'SO3^2-', 'SO4^-', 'S2O4^2-'], why: 'Sulfate is SO4^2-. SO3^2- is sulfite, which is not on the list.' },
   { lv: 18, t: 'mc', q: 'Phosphate is', a: ['PO4^3-', 'PO3^3-', 'PO4^2-', 'P2O4^3-'], why: 'Phosphate is PO4^3-, with 5 + 4(6) + 3 = 32 valence electrons.' },
@@ -2020,7 +2020,7 @@ const Q = [
   { lv: 18, t: 'mc', q: 'Acetate is', a: ['C2H3O2^-', 'C2H3O2^+', 'CH3O^-', 'C2H5O^-'], why: 'Acetate is C2H3O2^-, also written CH3COO^-.' },
   { lv: 18, t: 'type', q: 'Name the ion OH^-.', ans: 'hydroxide', re: '^hydroxide(ion)?$', why: 'OH^- is hydroxide. It has 8 valence electrons and a -1 formal charge on O.' },
   { lv: 18, t: 'type', q: 'Name the ion NO3^-.', ans: 'nitrate', re: '^nitrate(ion)?$', why: 'NO3^- is nitrate. NO2^- is nitrite.' },
-  { lv: 18, t: 'type', q: 'How many valence electrons are in the carbonate ion, CO3^2-?', ans: '24', re: '^24$', why: '4 + 3(6) + 2 = 24. Add 2 for the 2- charge.' },
+  { lv: 18, t: 'type', q: 'How many valence electrons are in the carbonate ion, CO3^2-?', ans: '24', re: '^(24|twentyfour)((valence)?electrons?|e)?$', why: '4 + 3(6) + 2 = 24. Add 2 for the 2- charge.' },
   { lv: 18, t: 'mc', q: 'How many valence electrons are in NH4^+?', a: ['8', '9', '10', '11'], why: '5 + 4(1) - 1 = 8. A positive charge removes an electron.' },
   { lv: 18, t: 'mc', q: 'Which element has the symbol Mn?', a: ['Manganese', 'Magnesium', 'Molybdenum', 'Mercury'], why: 'Mn is manganese, element 25. Magnesium is Mg, molybdenum is Mo and mercury is Hg.' },
   { lv: 18, t: 'mc', q: 'What is the symbol for potassium?', a: ['K', 'P', 'Po', 'Pt'], why: 'Potassium is K, element 19. P is phosphorus.' },
@@ -2035,9 +2035,9 @@ const Q = [
   { lv: 19, t: 'mc', q: 'The single bonds are in and the terminal atoms are full (2 on H, 8 on the rest), but the central C, N or O has only 6 electrons. Next step?', a: ['Share a terminal lone pair as a second bond to the central atom', 'Add two more electrons to the total', 'Remove a terminal atom', 'Put a lone pair on a hydrogen'], why: 'Step 5: when you are short of electrons, share them through a multiple bond.' },
   { lv: 19, t: 'mc', q: 'Which molecule has a triple bond?', a: ['N2', 'O2', 'F2', 'H2O'], why: 'N2 has 10 electrons: N≡N with one lone pair on each N. O2 has a double bond, and F2 and H2O have only single bonds.' },
   { lv: 19, t: 'mc', q: 'The Lewis structure of HCN, with C in the middle, is', a: ['H-C≡N with one lone pair on N', 'H-C=N with two lone pairs on N', 'H-C-N with three lone pairs on N', 'H=C=N with one lone pair on N'], why: '1 + 4 + 5 = 10 electrons. H-C≡N with one lone pair on N uses all 10 and gives C and N octets. H only ever makes one bond.' },
-  { lv: 19, t: 'type', q: 'How many valence electrons are in SO4^2-?', ans: '32', re: '^32$', why: '6 + 4(6) + 2 = 32.' },
-  { lv: 19, t: 'type', q: 'How many valence electrons are in CO2?', ans: '16', re: '^16$', why: '4 + 2(6) = 16, drawn as O=C=O with two lone pairs on each O.' },
-  { lv: 19, t: 'type', q: 'How many electrons are in the Lewis structure of H2?', ans: '2', re: '^(2|two)$', why: 'Each H brings 1. One shared pair, H-H, gives each H its duet.' },
+  { lv: 19, t: 'type', q: 'How many valence electrons are in SO4^2-?', ans: '32', re: '^(32|thirtytwo)((valence)?electrons?|e)?$', why: '6 + 4(6) + 2 = 32.' },
+  { lv: 19, t: 'type', q: 'How many valence electrons are in CO2?', ans: '16', re: '^(16|sixteen)((valence)?electrons?|e)?$', why: '4 + 2(6) = 16, drawn as O=C=O with two lone pairs on each O.' },
+  { lv: 19, t: 'type', q: 'How many electrons are in the Lewis structure of H2?', ans: '2', re: '^(2|two)((valence)?electrons?|e)?$', why: 'Each H brings 1. One shared pair, H-H, gives each H its duet.' },
 
   { lv: 20, t: 'mc', q: 'Rank the carbon-carbon bonds from shortest to longest.', a: ['C≡C < C=C < C-C', 'C-C < C=C < C≡C', 'C=C < C≡C < C-C', 'All three are the same length'], why: 'More shared pairs pull the atoms closer: C≡C 120 pm, C=C 134 pm, C-C 154 pm.' },
   { lv: 20, t: 'mc', q: 'Which bond is the strongest?', a: ['N≡N', 'N=N', 'N-N', 'All three are equally strong'], why: 'Triple > double > single for the same two atoms: 946, 418 and 163 kJ/mol.' },
@@ -2049,9 +2049,9 @@ const Q = [
   { lv: 20, t: 'mc', q: 'Which molecule has an expanded octet on its central atom?', a: ['SF6', 'CF4', 'NF3', 'BF3'], why: 'S makes 6 bonds, 12 electrons. CF4 and NF3 have octets, and BF3 has only 6.' },
   { lv: 20, t: 'mc', q: 'Which atom always follows the octet rule?', a: ['F', 'P', 'Xe', 'I'], why: 'C, N, O and F always follow the octet rule. P, Xe and I sit in row 3 or below and can expand.' },
   { lv: 20, t: 'mc', q: 'How many valence electrons does ClF3 have, and how many sit around Cl?', a: ['28 total, 10 around Cl', '28 total, 8 around Cl', '26 total, 10 around Cl', '28 total, 6 around Cl'], why: '7 + 3(7) = 28. Cl makes 3 bonds and keeps 2 lone pairs: 6 + 4 = 10, an expanded octet.' },
-  { lv: 20, t: 'type', q: 'How many valence electrons are in NO2?', ans: '17', re: '^17$', why: '5 + 2(6) = 17, an odd number, so NO2 is a free radical.' },
-  { lv: 20, t: 'type', q: 'How many electrons surround S in SF6?', ans: '12', re: '^12$', why: 'Six S-F bonds at 2 electrons each. S is in row 3, so it can expand.' },
-  { lv: 20, t: 'type', q: 'How many electrons surround P in PCl5?', ans: '10', re: '^10$', why: 'Five P-Cl bonds and no lone pairs on P.' },
+  { lv: 20, t: 'type', q: 'How many valence electrons are in NO2?', ans: '17', re: '^(17|seventeen)((valence)?electrons?|e)?$', why: '5 + 2(6) = 17, an odd number, so NO2 is a free radical.' },
+  { lv: 20, t: 'type', q: 'How many electrons surround S in SF6?', ans: '12', re: '^(12|twelve)((valence)?electrons?|e)?$', why: 'Six S-F bonds at 2 electrons each. S is in row 3, so it can expand.' },
+  { lv: 20, t: 'type', q: 'How many electrons surround P in PCl5?', ans: '10', re: '^(10|ten)((valence)?electrons?|e)?$', why: 'Five P-Cl bonds and no lone pairs on P.' },
 
   { lv: 21, t: 'mc', q: 'Formal charge equals', a: ['Valence electrons - (lone-pair electrons + ½ bonding electrons)', 'Valence electrons + lone-pair electrons - bonding electrons', 'Bonding electrons - lone-pair electrons', 'Number of bonds - number of lone pairs'], why: 'Shortcut: valence electrons minus (dots + lines) on that atom.' },
   { lv: 21, t: 'mc', q: 'What is the formal charge on O in water?', a: ['0', '-1', '+1', '-2'], why: 'O has 4 dots and 2 lines: 6 - (4 + 2) = 0.' },
@@ -2079,8 +2079,8 @@ const Q = [
   { lv: 22, t: 'mc', q: 'Which molecule has the smallest bond angle?', a: ['H2O', 'NH3', 'CH4', 'BF3'], why: 'Two lone pairs squeeze hardest: H2O about 104.5°, NH3 about 107°, CH4 109.5°, BF3 120°.' },
   { lv: 22, t: 'mc', q: 'How do electron-pair geometry and molecular geometry differ?', a: ['Electron-pair geometry counts lone pairs as positions; molecular geometry names only where the atoms are', 'They always have the same name', 'Molecular geometry counts lone pairs; electron-pair geometry ignores them', 'Electron-pair geometry only applies to ions'], why: 'They match only when the central atom has no lone pairs.' },
   { lv: 22, t: 'type', q: 'What is the steric number of C in CH4?', ans: '4', re: '^(4|four)$', why: '4 H atoms and no lone pairs: tetrahedral, 109.5°.' },
-  { lv: 22, t: 'type', q: 'Ideal bond angle of a tetrahedral molecule, in degrees?', ans: '109.5', re: '^109\\.5(°|degrees?)?$', why: 'Tetrahedral is 109.5°. Lone pairs push it lower.' },
-  { lv: 22, t: 'type', q: 'Bond angle in a linear molecule, in degrees?', ans: '180', re: '^180(°|degrees?)?$', why: 'Linear is 180°, as in CO2.' },
+  { lv: 22, t: 'type', q: 'Ideal bond angle of a tetrahedral molecule, in degrees?', ans: '109.5', re: '^109\\.5(°|degrees?|deg)?$', why: 'Tetrahedral is 109.5°. Lone pairs push it lower.' },
+  { lv: 22, t: 'type', q: 'Bond angle in a linear molecule, in degrees?', ans: '180', re: '^180(°|degrees?|deg)?$', why: 'Linear is 180°, as in CO2.' },
 
   { lv: 23, t: 'mc', q: 'The molecular geometry of SF4 is', a: ['Seesaw', 'Tetrahedral', 'Square planar', 'Trigonal pyramidal'], why: '34 electrons: S has 4 bonds and 1 lone pair, SN 5. The lone pair goes equatorial, which leaves a seesaw.' },
   { lv: 23, t: 'mc', q: 'The molecular geometry of ClF3 is', a: ['T-shaped', 'Trigonal planar', 'Trigonal pyramidal', 'Seesaw'], why: 'SN 5 with 2 lone pairs. Both go equatorial, so the three F atoms form a T.' },
@@ -2094,7 +2094,7 @@ const Q = [
   { lv: 23, t: 'mc', q: 'XeO3, drawn with three Xe=O and one lone pair on Xe, has what shape?', a: ['Trigonal pyramidal', 'Trigonal planar', 'T-shaped', 'Tetrahedral'], why: 'Three O atoms + 1 lone pair = SN 4. Double bonds count once.' },
   { lv: 23, t: 'mc', q: 'The molecular geometry of SF6 is', a: ['Octahedral', 'Trigonal bipyramidal', 'Square planar', 'Hexagonal'], why: 'SN 6 with no lone pairs. Every angle between neighboring F atoms is 90°.' },
   { lv: 23, t: 'type', q: 'What is the steric number of Xe in XeF4?', ans: '6', re: '^(6|six)$', why: '4 F + 2 lone pairs.' },
-  { lv: 23, t: 'type', q: 'How many lone pairs are on Cl in ClF3?', ans: '2', re: '^(2|two)$', why: '28 - 6 in bonds - 18 on the three F = 4 electrons, so 2 lone pairs on Cl.' },
+  { lv: 23, t: 'type', q: 'How many lone pairs are on Cl in ClF3?', ans: '2', re: '^(2|two)(lonepairs?|lps?)?$', why: '28 - 6 in bonds - 18 on the three F = 4 electrons, so 2 lone pairs on Cl.' },
 
   { lv: 24, t: 'mc', q: 'In ethane, H3C-CH3, each carbon is', a: ['Tetrahedral', 'Trigonal planar', 'Linear', 'Trigonal pyramidal'], why: 'Each C has 4 single bonds and no lone pairs: SN 4.' },
   { lv: 24, t: 'mc', q: 'In ethene, H2C=CH2, each carbon is', a: ['Trigonal planar', 'Tetrahedral', 'Linear', 'Bent'], why: 'Each C bonds to 3 atoms (2 H and the other C), and the double bond counts once: SN 3.' },
@@ -2170,11 +2170,11 @@ const Q = [
 
   { lv: 28, t: 'mc', q: 'What is the mass percent of O in H2O?', a: ['88.81 %', '11.19 %', '33.33 %', '50.00 %'], why: '15.999 ÷ 18.015 × 100 = 88.81 %. 11.19 % is the hydrogen, and 33.33 % counts atoms instead of mass.' },
   { lv: 28, t: 'mc', q: 'What is the mass percent of N in Fe(NO3)3? (Handout 16, #1)', a: ['17.37 %', '5.79 %', '59.54 %', '11.89 %'], why: '3(14.007) ÷ 241.857 × 100 = 17.37 %. 5.79 % counts only one N, 59.54 % is the oxygen, and 11.89 % ignores the 3 outside the parentheses.' },
-  { lv: 28, t: 'type', q: 'Mass percent of V in V2O5? Number only. (Chapter 6 worksheet #1)', ans: '56.02', re: '^56\\.0[12]?%?$', why: '2(50.942) ÷ 181.879 × 100 = 56.02 %. Rounded masses, like 101.88 ÷ 181.88, give 56.01 %, which is also accepted.' },
+  { lv: 28, t: 'type', q: 'Mass percent of V in V2O5? Number only. (Chapter 6 worksheet #1)', ans: '56.02', re: '^56\\.0[12](%|percent)?$', why: '2(50.942) ÷ 181.879 × 100 = 56.02 %. Rounded masses, like 101.88 ÷ 181.88, give 56.01 %, which is also accepted.' },
   { lv: 28, t: 'mc', q: 'What is the mass percent of Cl in PF2Cl3? (Chapter 6 worksheet #2)', a: ['60.66 %', '60.77 %', '20.22 %', '21.67 %'], why: '3(35.453) ÷ 175.33 × 100 = 60.66 %. The key prints 60.77 % because it used 175.03 g/mol, but 30.974 + 2(18.998) + 3(35.453) = 175.33.' },
   { lv: 28, t: 'mc', q: 'Which has the larger mass percent of carbon?', a: ['CO', 'CO2', 'They are equal', 'It depends on the sample size'], why: 'CO: 12.011 ÷ 28.010 = 42.88 %. CO2: 12.011 ÷ 44.009 = 27.29 %. Percent composition never depends on sample size.' },
   { lv: 28, t: 'mc', q: 'What is the mass percent of Na in NaCl?', a: ['39.34 %', '60.66 %', '50.00 %', '22.99 %'], why: '22.990 ÷ 58.443 × 100 = 39.34 %. 60.66 % is the chlorine.' },
-  { lv: 28, t: 'type', q: 'Mass percent of C in CH4, to two decimal places? Number only.', ans: '74.87', re: '^74\\.87%?$', why: '12.011 ÷ 16.043 × 100 = 74.87 %.' },
+  { lv: 28, t: 'type', q: 'Mass percent of C in CH4, to two decimal places? Number only.', ans: '74.87', re: '^74\\.87(%|percent)?$', why: '12.011 ÷ 16.043 × 100 = 74.87 %.' },
   { lv: 28, t: 'mc', q: 'What is the mass percent of Ca in CaCO3?', a: ['40.04 %', '12.00 %', '47.96 %', '20.02 %'], why: '40.078 ÷ 100.086 × 100 = 40.04 %. 12.00 % is the carbon and 47.96 % is the oxygen.' },
   { lv: 28, t: 'mc', q: 'A compound is 17.37 % N. How many grams of N are in 200.0 g of it?', a: ['34.74 g', '17.37 g', '3474 g', '1151 g'], why: 'Use the percent as a conversion factor: 200.0 g × 17.37 g N per 100 g = 34.74 g N. 3474 g forgets to divide by 100.' },
   { lv: 28, t: 'mc', q: 'The mass percent of an element in a pure compound depends on', a: ['Only the formula', 'The size of the sample', 'The temperature', 'Whether the sample is solid or liquid'], why: 'Every sample of a pure compound has the same composition.' },
@@ -2198,22 +2198,22 @@ const Q = [
   { lv: 30, t: 'mc', q: 'Dental amalgam is about 50 % mercury by mass, mixed with a powdered silver, tin and copper alloy. The solvent is', a: ['Mercury', 'Silver', 'Tin', 'Copper'], why: 'Mercury is the largest single part, and it is the liquid the other metals dissolve in (Handout 17, #1c).' },
   { lv: 30, t: 'mc', q: 'Molarity is', a: ['Moles of solute per liter of solution', 'Moles of solute per liter of solvent', 'Grams of solute per liter of solution', 'Moles of solute per kilogram of solvent'], why: 'M = mol solute ÷ L solution. Moles per kilogram of solvent is molality, a different unit.' },
   { lv: 30, t: 'mc', q: '4.83 g of Na2S2O3 is dissolved to make 125 mL of solution (Handout 17, #2). Its molarity is', a: ['0.244 M', '0.0305 M', '38.6 M', '0.0386 M'], why: '4.83 g ÷ 158.11 g/mol = 0.03055 mol, then ÷ 0.125 L = 0.244 M. 0.0305 forgets to divide by the liters, and 38.6 divides grams by liters.' },
-  { lv: 30, t: 'type', q: 'Mass of NaCl, in g, for 150. mL of 0.855 M NaCl? (Handout 17, #4)', ans: '7.50', re: '^7\\.50(g|gnacl)?$', why: '0.150 L × 0.855 mol/L = 0.1283 mol, then × 58.443 g/mol = 7.50 g. Three sig figs, so 7.50, not 7.5.' },
-  { lv: 30, t: 'type', q: 'Molarity of 0.653 g NaOH in 350.0 mL of solution? (Chapter 6 worksheet #6)', ans: '0.0466', re: '^0?\\.0466(m|mnaoh)?$', why: '0.653 ÷ 39.997 = 0.01633 mol, then ÷ 0.3500 L = 0.0466 M.' },
+  { lv: 30, t: 'type', q: 'Mass of NaCl, in g, for 150. mL of 0.855 M NaCl? (Handout 17, #4)', ans: '7.50', re: '^7\\.50((g|grams?)(of)?(nacl)?)?$', why: '0.150 L × 0.855 mol/L = 0.1283 mol, then × 58.443 g/mol = 7.50 g. Three sig figs, so 7.50, not 7.5.' },
+  { lv: 30, t: 'type', q: 'Molarity of 0.653 g NaOH in 350.0 mL of solution? (Chapter 6 worksheet #6)', ans: '0.0466', re: '^(0?\\.0466|4\\.66[x*]10\\^-2)(m|molar|mol/l)?(naoh)?$', why: '0.653 ÷ 39.997 = 0.01633 mol, then ÷ 0.3500 L = 0.0466 M.' },
   { lv: 30, t: 'mc', q: 'How many moles of solute are in 250. mL of 0.400 M glucose?', a: ['0.100 mol', '100. mol', '1.60 mol', '0.00160 mol'], why: '0.250 L × 0.400 mol/L = 0.100 mol. Convert mL to L first.' },
   { lv: 30, t: 'mc', q: 'What volume of 0.500 M KCl contains 0.125 mol of KCl?', a: ['250. mL', '62.5 mL', '4.00 L', '0.0625 mL'], why: '0.125 mol ÷ 0.500 mol/L = 0.250 L = 250. mL.' },
   { lv: 30, t: 'mc', q: 'In 0.150 M CaCl2, the concentration of Cl^- is', a: ['0.300 M', '0.150 M', '0.0750 M', '0.450 M'], why: 'Each CaCl2 releases 2 Cl^-: 2 × 0.150 = 0.300 M. [Ca^2+] is 0.150 M.' },
-  { lv: 30, t: 'type', q: 'Mass of glucose (180.16 g/mol), in g, for 500. mL of 0.200 M solution?', ans: '18.0', re: '^18\\.0(g)?$', why: '0.500 L × 0.200 mol/L = 0.100 mol, then × 180.16 g/mol = 18.0 g. Three sig figs, so 18.0, not 18.' },
+  { lv: 30, t: 'type', q: 'Mass of glucose (180.16 g/mol), in g, for 500. mL of 0.200 M solution?', ans: '18.0', re: '^(18\\.0|1\\.80[x*]10\\^1)((g|grams?)(of)?(glucose|c6h12o6)?)?$', why: '0.500 L × 0.200 mol/L = 0.100 mol, then × 180.16 g/mol = 18.0 g. Three sig figs, so 18.0, not 18.' },
 
   { lv: 31, t: 'mc', q: '2.52 g of sucrose is dissolved in 25.0 g of water (Handout 17, #3). The % m/m is', a: ['9.16 %', '10.1 %', '2.52 %', '91.6 %'], why: 'Divide by the solution mass, 2.52 + 25.0 = 27.5 g: 9.16 %. 10.1 % divides by the water alone.' },
   { lv: 31, t: 'mc', q: '% v/v means', a: ['mL solute ÷ mL solution × 100', 'mL solute ÷ mL solvent × 100', 'g solute ÷ mL solution × 100', 'mol solute ÷ L solution × 100'], why: 'Volume of solute over the volume of the whole solution.' },
   { lv: 31, t: 'mc', q: '70.0 mL of isopropyl alcohol is diluted with water to 100.0 mL total. The % v/v is', a: ['70.0 %', '41.2 %', '30.0 %', '233 %'], why: '70.0 ÷ 100.0 × 100 = 70.0 %. The 100.0 mL is already the whole solution.' },
   { lv: 31, t: 'mc', q: 'Parts per million (ppm) is', a: ['g solute ÷ g solution × 10^6', 'g solute ÷ g solution × 100', 'mol solute ÷ L solution × 10^6', 'g solute ÷ g solvent × 1000'], why: 'The same idea as a percent, but per million instead of per hundred.' },
   { lv: 31, t: 'mc', q: 'A 1.0 kg water sample holds 0.0050 g of lead. Its concentration is', a: ['5.0 ppm', '0.0050 ppm', '5000 ppm', '0.50 ppm'], why: '0.0050 g ÷ 1000 g × 10^6 = 5.0 ppm. Convert kg to g first.' },
-  { lv: 31, t: 'type', q: '15.0 g of NaCl in 135.0 g of water. % m/m? Number only.', ans: '10.0', re: '^10\\.0%?$', why: '15.0 ÷ (15.0 + 135.0) × 100 = 10.0 %. Three sig figs, so 10.0, not 10.' },
+  { lv: 31, t: 'type', q: '15.0 g of NaCl in 135.0 g of water. % m/m? Number only.', ans: '10.0', re: '^10\\.0(%|percent)?$', why: '15.0 ÷ (15.0 + 135.0) × 100 = 10.0 %. Three sig figs, so 10.0, not 10.' },
   { lv: 31, t: 'mc', q: 'How many grams of a 2.0 % m/m phenolphthalein solution hold 75 mg of phenolphthalein? (Chapter 6 worksheet #8)', a: ['3.8 g', '1.5 g', '0.0015 g', '37.5 g'], why: '0.075 g ÷ 0.020 = 3.75 g, or 3.8 g to 2 sig figs. 0.0015 g multiplies instead of dividing, and 1.5 g also skips the mg-to-g step.' },
   { lv: 31, t: 'mc', q: 'To turn a molarity into a % m/m, you also need', a: ['The density of the solution', 'The volume of the container', 'Avogadro\'s number', 'The boiling point'], why: 'Molarity uses liters of solution and % m/m uses grams of solution. Density links the two (Chapter 6 worksheet #9).' },
-  { lv: 31, t: 'type', q: 'A 1.15 M NaBr solution has a density of 1.08 g/mL. Its % m/m? Number only. (Chapter 6 worksheet #9)', ans: '11.0', re: '^11\\.0%?$', why: 'In 1 L: 1.15 mol × 102.89 g/mol = 118.3 g NaBr in 1080 g of solution. 118.3 ÷ 1080 × 100 = 11.0 %. Three sig figs, so 11.0, not 11.' },
+  { lv: 31, t: 'type', q: 'A 1.15 M NaBr solution has a density of 1.08 g/mL. Its % m/m? Number only. (Chapter 6 worksheet #9)', ans: '11.0', re: '^11\\.0(%|percent)?$', why: 'In 1 L: 1.15 mol × 102.89 g/mol = 118.3 g NaBr in 1080 g of solution. 118.3 ÷ 1080 × 100 = 11.0 %. Three sig figs, so 11.0, not 11.' },
   { lv: 31, t: 'mc', q: 'Which unit suits a trace contaminant in drinking water?', a: ['ppm', '% m/m', '% v/v', 'Mass of solvent in kg'], why: 'Very small amounts give awkward percents. ppm (or ppb) keeps the numbers readable.' },
   { lv: 31, t: 'mc', q: 'In a dilute water solution, 1 ppm is about', a: ['1 mg per liter', '1 g per liter', '1 mg per mL', '1 g per 100 mL'], why: 'A liter of dilute solution weighs about 1000 g, and 1 mg in 1000 g is one part per million.' },
 
@@ -2221,8 +2221,8 @@ const Q = [
   { lv: 32, t: 'mc', q: '9.00 mL of water is added to 1.00 mL of 0.325 M Cr^3+ (Handout 17, #5). The new concentration is', a: ['0.0325 M', '0.0361 M', '3.25 M', '0.325 M'], why: 'V2 = 1.00 + 9.00 = 10.00 mL, so C2 = 0.325 × 1.00 ÷ 10.00 = 0.0325 M. 0.0361 M divides by the 9.00 mL of water only.' },
   { lv: 32, t: 'mc', q: 'To make 500. mL of 6 M HCl from 12 M HCl (Chapter 6 worksheet #10), you mix', a: ['250. mL of 12 M HCl with 250. mL of water', '500. mL of 12 M HCl with 500. mL of water', '250. mL of 12 M HCl with 500. mL of water', '1000 mL of 12 M HCl with 500. mL of water'], why: 'V1 = (6 M)(500. mL) ÷ 12 M = 250. mL. Water brings the total to 500. mL, and the acid goes into the water.' },
   { lv: 32, t: 'mc', q: 'Diluting a solution changes', a: ['Its concentration, but not the moles of solute', 'The moles of solute, but not the concentration', 'Both', 'Neither'], why: 'Only solvent is added, so the same moles spread through more volume.' },
-  { lv: 32, t: 'type', q: '25.0 mL of 2.00 M NaCl is diluted to 100.0 mL. New molarity?', ans: '0.500', re: '^0?\\.500(m)?$', why: '2.00 × 25.0 ÷ 100.0 = 0.500 M. Three sig figs, so 0.500, not 0.5.' },
-  { lv: 32, t: 'type', q: 'Volume of 6.0 M HCl, in mL, needed to make 300. mL of 1.5 M HCl?', ans: '75', re: '^75(ml)?$', why: 'V1 = 1.5 × 300. ÷ 6.0 = 75 mL. Add it to water and bring the total to 300. mL.' },
+  { lv: 32, t: 'type', q: '25.0 mL of 2.00 M NaCl is diluted to 100.0 mL. New molarity?', ans: '0.500', re: '^(0?\\.500|5\\.00[x*]10\\^-1)(m|molar|mol/l)?(nacl)?$', why: '2.00 × 25.0 ÷ 100.0 = 0.500 M. Three sig figs, so 0.500, not 0.5.' },
+  { lv: 32, t: 'type', q: 'Volume of 6.0 M HCl, in mL, needed to make 300. mL of 1.5 M HCl?', ans: '75', re: '^(75|7\\.5[x*]10\\^1)\\.?((ml|milliliters?|millilitres?)(of)?(hcl)?)?$', why: 'V1 = 1.5 × 300. ÷ 6.0 = 75 mL. Add it to water and bring the total to 300. mL.' },
   { lv: 32, t: 'mc', q: 'When you dilute a concentrated acid, you', a: ['Add the acid to the water', 'Add the water to the acid', 'Pour both in at once', 'Can use either order'], why: 'Dr. Meyers: always add acid to water.' },
   { lv: 32, t: 'mc', q: 'From a 1.00 M stock, which gives 0.100 M?', a: ['10.0 mL diluted to 100.0 mL total', '10.0 mL plus 100.0 mL of water', '100.0 mL diluted to 10.0 mL', '1.00 mL diluted to 1000 mL'], why: '1.00 × 10.0 ÷ 100.0 = 0.100 M. Adding 100.0 mL of water makes 110.0 mL, which gives 0.0909 M.' },
   { lv: 32, t: 'mc', q: 'How much water must be added to 50.0 mL of 0.800 M KNO3 to make it 0.200 M?', a: ['150. mL', '200. mL', '12.5 mL', '40.0 mL'], why: 'V2 = 0.800 × 50.0 ÷ 0.200 = 200. mL total, so add 200. - 50.0 = 150. mL of water.' },
