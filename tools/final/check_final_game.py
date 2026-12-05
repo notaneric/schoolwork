@@ -4,7 +4,7 @@ Usage: python tools/final/check_final_game.py <page.html> <screenshot dir> [--ty
 (--typed N is the exact typed-question count from the contract's summary line.)
 (--http serves the page from a local server so the YouTube embed path runs; without it the page is a
 file:// URL and the checker expects the video to open on YouTube in a new tab instead.)
-Covers: open access (all 37 levels and the boss open on a fresh start, any level playable in any
+Covers: open access (all 38 levels and the boss open on a fresh start, any level playable in any
 order), XP math, the second-try flow, typed answers driven by the page's own checkTyped, the
 20-question, 40-minute boss, persistence across reload, reduced motion, carets/sup rendering, overflow at
 1280/390/320 on every lesson and a practice screen.
@@ -156,8 +156,8 @@ with sync_playwright() as p:
 
     # 1. fresh start, open access (the failing controls target these)
     ctx, pg, errs = new_page(b, 1280)
-    open_set = [n for n in range(1, 38) if 'locked' not in lab(pg, n)]
-    ok(open_set == list(range(1, 38)), f'lock: fresh start opens all 37 levels (open: {open_set})')
+    open_set = [n for n in range(1, 39) if 'locked' not in lab(pg, n)]
+    ok(open_set == list(range(1, 39)), f'lock: fresh start opens all 38 levels (open: {open_set})')
     ok(pg.locator('.node.locked').count() == 0 and pg.locator('.label.dim').count() == 0, 'lock: no node or label renders locked')
     ok('locked' not in pg.get_attribute('#boss', 'aria-label'), 'lock: boss open on a fresh start')
     ok('Every level is open' in pg.inner_text('.hint'), 'lock: the hint says every level is open')
@@ -166,7 +166,7 @@ with sync_playwright() as p:
     # text_content, not inner_text: .kicker is uppercased by CSS. Back is clicked only if the screen
     # changed, so a gated mutant fails these named checks instead of crashing on a missing #back.
     opened = pg.locator('#go').count() == 1
-    ok(opened and 'Level 9 of 37' in (pg.text_content('.kicker') or ''), 'lock: level 9 opens with nothing cleared')
+    ok(opened and 'Level 9 of 38' in (pg.text_content('.kicker') or ''), 'lock: level 9 opens with nothing cleared')
     if pg.locator('#back').count():
         pg.click('#back')
         pg.wait_for_timeout(200)
@@ -229,9 +229,9 @@ with sync_playwright() as p:
 
     ok(norm(pg.text_content('.tag')) == 'Start', 'path: Start tag on a fresh start')
     ok(pg.locator('div.unit').count() == 8, 'path: eight unit headers')
-    ok(pg.locator('.node[data-lv]').count() == 37, 'path: 37 level nodes')
+    ok(pg.locator('.node[data-lv]').count() == 38, 'path: 38 level nodes')
     ok('Final exam study game' in pg.inner_text('h1'), 'title h1 is "Final exam study game"')
-    ok('/111' in pg.evaluate("document.querySelector('#h-st').parentElement.innerText"), 'HUD: star max is /111')
+    ok('/114' in pg.evaluate("document.querySelector('#h-st').parentElement.innerText"), 'HUD: star max is /114')
     text_ok(pg, 'path fresh 1280')
 
 
@@ -300,12 +300,12 @@ with sync_playwright() as p:
 
     # 2. boss round
     ctx, pg, errs = new_page(b, 390)
-    set_state(pg, {str(n): 1 for n in range(1, 37)}, 0, 500)
-    ok('locked' not in pg.get_attribute('#boss', 'aria-label'), 'Boss open with 36 of 37 levels starred')
-    set_state(pg, {str(n): 3 for n in range(1, 38)}, 0, 500)
-    ok('locked' not in pg.get_attribute('#boss', 'aria-label'), 'Boss open when all 37 levels have a star')
+    set_state(pg, {str(n): 1 for n in range(1, 38)}, 0, 500)
+    ok('locked' not in pg.get_attribute('#boss', 'aria-label'), 'Boss open with 37 of 38 levels starred')
+    set_state(pg, {str(n): 3 for n in range(1, 39)}, 0, 500)
+    ok('locked' not in pg.get_attribute('#boss', 'aria-label'), 'Boss open when all 38 levels have a star')
     ok(norm(pg.text_content('.tag')) == 'Boss', 'Path: the Boss tag shows once every level is cleared')
-    ok(pg.inner_text('#h-st') == '111', 'HUD: 111 stars when all 3-starred')
+    ok(pg.inner_text('#h-st') == '114', 'HUD: 114 stars when all 3-starred')
     overflow(pg, 390, 'path 390, all cleared')
     pg.click('#boss')
     ok('40 minutes' in pg.inner_text('body') and pg.evaluate('BOSS_SECS') == 2400 and pg.evaluate('BOSS_N') == 20, 'Boss: 20 questions on a 2400 s clock')
@@ -346,8 +346,8 @@ with sync_playwright() as p:
         text_ok(pg, f'path {w}')
         if w == 390:
             pg.screenshot(path=str(OUT / 'fin_path_390.png'), full_page=True)
-        set_state(pg, {str(n): 1 for n in range(1, 38)})
-        for n in range(1, 38):
+        set_state(pg, {str(n): 1 for n in range(1, 39)})
+        for n in range(1, 39):
             pg.click(f'.node[data-lv="{n}"]')
             overflow(pg, w, f'L{n} lesson {w}')
             text_ok(pg, f'L{n} lesson {w}')

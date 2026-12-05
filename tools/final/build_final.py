@@ -4,7 +4,7 @@ Usage: python tools/final/build_final.py
 The engine is the shipped Exam 3 game (chem1211-exam3-game.html), which already carries every
 engine edit (open levels, units on the path, caret superscripts, the file:// video fallback).
 Its 16 levels, lessons, questions and videos move to levels 17-32 unchanged except for the
-"not on Exam 3" notes. Levels 1-16 (Ch 1-4.3) and 33-37 (Ch 7) come from tools/final/parts/.
+"not on Exam 3" notes. Levels 1-16 (Ch 1-4.3) and 33-38 (Ch 7; 38 is the Nov 30 lecture) come from tools/final/parts/.
 Every edit is an exact-string substitution that must match once, and the data contract
 (contract.mjs) runs last and fails the build on any defect.
 """
@@ -61,14 +61,14 @@ def part_lessons(name, want):
 
 
 lessons = {**part_lessons('u12', list(range(1, 9))), **part_lessons('u34', list(range(9, 17))),
-           **moved, **part_lessons('u8', list(range(33, 38)))}
-assert sorted(lessons) == list(range(1, 38)), sorted(lessons)
+           **moved, **part_lessons('u8', list(range(33, 39)))}
+assert sorted(lessons) == list(range(1, 39)), sorted(lessons)
 # chip rows holding words, not symbols, overflowed a 320px screen in three columns
 for n, cls in ((7, 'names'), (9, 'words')):
     assert lessons[n].count('<div class="els">') == 1, n
     lessons[n] = lessons[n].replace('<div class="els">', f'<div class="els {cls}">')
 lessons = {n: re.sub(r'\bZeff\b', 'Z<sub>eff</sub>', body) for n, body in lessons.items()}
-lessons_html = ''.join(f'<template id="lesson-{n}">\n{lessons[n].strip(chr(10))}\n</template>\n\n' for n in range(1, 38))
+lessons_html = ''.join(f'<template id="lesson-{n}">\n{lessons[n].strip(chr(10))}\n</template>\n\n' for n in range(1, 39))
 
 # 3. data: videos, the VSEPR table, levels and questions
 vid = block(e3_data, 'const VIDEOS = {')
@@ -76,11 +76,11 @@ vid_lines = re.findall(r'^  (\d+): (\{.*\}),$', vid, re.M)
 # Exam 3 level 2 (polyatomic ions, now 18) never had a video
 assert [int(k) for k, _ in vid_lines] == [1] + list(range(3, 17)), 'Exam 3 videos'
 videos = {int(k) + SHIFT: v for k, v in vid_lines}
-for name, want in (('u12', range(1, 9)), ('u34', range(9, 17)), ('u8', range(33, 38))):
+for name, want in (('u12', range(1, 9)), ('u34', range(9, 17)), ('u8', range(33, 39))):
     got = {int(k): v.rstrip(',') for k, v in re.findall(r'^\s*(\d+): (\{.*\}),?\s*$', (PARTS / f'{name}-videos.js').read_text(encoding='utf-8'), re.M)}
     assert sorted(got) == list(want), (name, sorted(got))
     videos.update(got)
-assert sorted(videos) == [n for n in range(1, 38) if n != 18], sorted(videos)
+assert sorted(videos) == [n for n in range(1, 39) if n != 18], sorted(videos)
 
 table = block(e3_data, '// [SN, shape', '];')
 
@@ -107,14 +107,15 @@ NEW_LEVELS = {
     14: "name: 'Ionic and covalent bonds', icon: 'swap', unit: 'Unit 4', uname: 'Bonds and names', sub: 'Ch 4.1 to 4.3, Handout 12'",
     15: "name: 'Naming ionic compounds', icon: 'tag'",
     16: "name: 'Naming molecular compounds', icon: 'prefix'",
-    33: "name: 'Balancing equations', icon: 'scale', unit: 'Unit 8', uname: 'Reactions', sub: 'Ch 7, Handouts 18 and 19'",
+    33: "name: 'Balancing equations', icon: 'scale', unit: 'Unit 8', uname: 'Reactions', sub: 'Ch 7, Handouts 18 to 20'",
     34: "name: 'Mole ratios and stoichiometry', icon: 'chain'",
     35: "name: 'Limiting and excess reactants', icon: 'funnel'",
     36: "name: 'Theoretical and percent yield', icon: 'target'",
     37: "name: 'Solution stoichiometry', icon: 'buret'",
+    38: "name: 'Ionic equations and reaction types', icon: 'precip'",
 }
 lv_lines = ([f'  {{ n: {n}, {NEW_LEVELS[n]} }},' for n in range(1, 17)] + moved_levels
-            + [f'  {{ n: {n}, {NEW_LEVELS[n]} }},' for n in range(33, 38)])
+            + [f'  {{ n: {n}, {NEW_LEVELS[n]} }},' for n in range(33, 39)])
 levels = ('// unit: a header drawn above the level on the path. Every level is open.\nconst LEVELS = [\n'
           + '\n'.join(lv_lines) + '\n];')
 
@@ -145,9 +146,9 @@ def group(lines):
     return out
 
 
-q_lines = group(part_q('u12', 1, 8) + part_q('u34', 9, 16) + [ln.rstrip() for ln in e3_qlines] + part_q('u8', 33, 37))
+q_lines = group(part_q('u12', 1, 8) + part_q('u34', 9, 16) + [ln.rstrip() for ln in e3_qlines] + part_q('u8', 33, 38))
 
-data = ('// YouTube oEmbed-verified (levels 17-32 on 2026-11-16, the rest on 2026-11-25): { id, title, ch, dur, note?, alt? }\n'
+data = ('// YouTube oEmbed-verified (levels 17-32 on 2026-11-16, level 38 on 2026-12-05, the rest on 2026-11-25): { id, title, ch, dur, note?, alt? }\n'
         'const VIDEOS = {\n' + '\n'.join(f'  {k}: {videos[k]},' for k in sorted(videos)) + '\n};\n\n'
         + table + '\n\n' + levels + '\n\n'
         '// mc: a[0] is correct (options shuffle on screen). type: re tests the normalized answer.\n'
@@ -190,7 +191,7 @@ for o, n in E:
 t = once(t, "const norm = s => String(s).trim().toLowerCase().replace(/[\\s\\-‐-―−_]/g, '').replace(/\\.$/, '');", "// a minus sign that starts a number (-233, 10^-23, or the exponent in 7.00e-3) is kept, so a sign or exponent slip is marked wrong;\n// a hyphen inside a word or name (carbon-12, Cu-63) is still dropped, and × counts as x (6.022 × 10^23)\nconst norm = s => String(s).trim().toLowerCase().replace(/×/g, 'x').replace(/(^|[^a-z0-9]|\\de)[\\-‐-―−](?=\\d)/g, '$1\\u0001').replace(/[\\s\\-‐-―−_]/g, '').replace(/\\u0001/g, '-').replace(/\\.$/, '');")
 m = re.findall(r'<small>/(\d+)</small>', t)
 assert m == ['48'], m
-t = once(t, '<small>/48</small>', f'<small>/{37 * 3}</small>')
+t = once(t, '<small>/48</small>', f'<small>/{38 * 3}</small>')
 
 # 5. Review D (tools/final/review-D-levels-17-32.md, 2026-12-03): fixes to levels 17-32 on the final page only.
 # The shipped Exam 3 page and tools/exam3/ stay untouched. Each edit is keyed on a question's stem plus its
@@ -302,6 +303,7 @@ ICONS = {
     'funnel': '<path d="M3.5 4h17l-6.5 8v6.5l-4 2V12z"/>',
     'target': f'<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.3"{DOT}',
     'buret': '<path d="M9.5 2.5h5M10.5 2.5v12l1.5 2.6 1.5-2.6v-12M10.5 7h3"/><path d="M6 21.5h12"/>',
+    'precip': f'<path d="M6 3h12M7.5 3v15a2.5 2.5 0 0 0 2.5 2.5h4a2.5 2.5 0 0 0 2.5-2.5V3"/><path d="M7.5 11h9"/><circle cx="10.4" cy="17.6" r="1.1"{DOT}<circle cx="13.6" cy="17.6" r="1.1"{DOT}<circle cx="12" cy="14.8" r="1.1"{DOT}',
 }
 t = once(t, "  watch: '<svg", ''.join(f"  {k}: '{SVG}{v}</svg>',\n" for k, v in ICONS.items()) + "  watch: '<svg")
 
