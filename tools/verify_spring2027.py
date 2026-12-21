@@ -5,7 +5,7 @@
   python tools/verify_spring2027.py --control       # runs the checks on the Fall page as index.html: must FAIL
 
 Devices: [1] fresh, [2] a Fall device (Fall data made by loading the real fall2026.html first), [3] a device
-whose Spring card Eric marked submitted (must survive two reloads), [4] a 390px phone. The dates checked are
+whose Spring card Eric marked submitted (must survive two reloads), [4] a 390px phone, [5] list rows from 360 to 1920px. The dates checked are
 the course deadlines on Boris's Google Calendar (.boris/scripts/school_calendar_spring2027.py v2).
 """
 import functools, http.server, json, pathlib, subprocess, sys, threading
@@ -35,6 +35,38 @@ def serve(root):
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv, f"http://127.0.0.1:{srv.server_address[1]}/"
+
+
+# Every visible list row: the title keeps >= 180px; in the grid the due label stays in its column; in the card
+# layout the row buttons sit on the title's line (not a line of their own) and cover no other part of the row.
+ROW_GEOMETRY = """() => {
+  const bad = [];
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth) bad.push('page scrolls sideways');
+  for (const r of [...document.querySelectorAll('.assignment-row')].filter(x => x.offsetParent)) {
+    const t = r.querySelector('.assignment-title'), act = r.querySelector(':scope > .row-actions');
+    const name = t ? t.textContent.trim().slice(0, 28) : '?';
+    if (!t) { bad.push(name + ': no title'); continue; }
+    const tr = t.getBoundingClientRect();
+    if (tr.width < 180) bad.push(name + ': title ' + Math.round(tr.width) + 'px');
+    if (getComputedStyle(r).display === 'grid') {
+      const d = r.querySelector('.due-date'), n = d && d.nextElementSibling;
+      if (d && n && d.getBoundingClientRect().right > n.getBoundingClientRect().left + 0.5) bad.push(name + ': due label runs on');
+    } else if (act) {
+      const ar = act.getBoundingClientRect();
+      if (ar.bottom <= tr.top || ar.top >= tr.bottom) bad.push(name + ': buttons off the title line');
+      const btns = [...act.children].map(x => x.getBoundingClientRect()).filter(x => x.width);
+      for (const c of r.children) {
+        if (c === act || getComputedStyle(c).display === 'none') continue;
+        const cr = c.getBoundingClientRect();
+        if (!cr.width) continue;
+        for (const b of btns)
+          if (Math.min(b.right, cr.right) - Math.max(b.left, cr.left) > 0.5 && Math.min(b.bottom, cr.bottom) - Math.max(b.top, cr.top) > 0.5)
+            bad.push(name + ': buttons cover ' + String(c.className || c.tagName).slice(0, 20));
+      }
+    }
+  }
+  return bad;
+}"""
 
 
 def main():
@@ -165,12 +197,21 @@ def main():
             if w > 391:
                 wide[v] = w
         ok("[4] 390px: no view scrolls sideways", not wide, wide)
-        pg.evaluate("setView('list')")
-        pg.wait_for_timeout(150)
-        pos = pg.eval_on_selector_all(".assignment-row > .row-actions", "e => [...new Set(e.map(x => getComputedStyle(x).position))]")
-        ok("[4] 390px: row actions sit top-right, out of the wrapping chips", pos == ["absolute"], pos)
         ok("[4] no console errors", not errs, errs[:3])
         ctx.close()
+        # [5] list rows from phone to wide desktop
+        geo = {}
+        for vw in (360, 390, 820, 900, 1024, 1080, 1081, 1366, 1920):
+            ctx, pg, _ = device(vw)
+            pg.goto(base + "index.html")
+            pg.wait_for_load_state("networkidle")
+            pg.evaluate("setView('list')")
+            pg.wait_for_timeout(200)
+            bad = pg.evaluate(ROW_GEOMETRY)
+            if bad:
+                geo[vw] = bad[:3] + ([f"+{len(bad) - 3} more"] if len(bad) > 3 else [])
+            ctx.close()
+        ok("[5] rows at 360-1920px: titles >= 180px, due labels fit, buttons on the title line covering nothing", not geo, geo)
         b.close()
     if srv:
         srv.shutdown()

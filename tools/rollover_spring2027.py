@@ -331,15 +331,31 @@ def main():
                   "  if (cal === 1) return 'Tomorrow' + at;\n  if (cal < 7) return `${cal}d` + at;\n"
                   "  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + at;\n}")
     # Second visual pass: a label with a time ("Tomorrow, 9:00 PM") is up to 149px, so the Due column grows
-    # from 118px; on phones the row's actions sit top-right instead of wrapping onto a blank line; dates
-    # printed in other-month calendar cells read as secondary; empty-state text keeps a readable measure.
+    # from 118px. The grid then left the title 0-148px wide between 821 and 1024px, so rows switch to the
+    # card layout below 1080px, where the row buttons share the title's line (they used to wrap onto a blank
+    # line). Dates printed in other-month calendar cells read as secondary; empty-state text keeps a measure.
     grid_old = "grid-template-columns: 22px minmax(0,1fr) 94px 72px 118px 76px 48px;"
     assert s.count(grid_old) == 2, "row and header grids moved"
     s = s.replace(grid_old, "grid-template-columns: 22px minmax(0,1fr) 94px 72px 152px 76px 48px;")
-    mob_old = "    .assignment-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }\n"
-    assert s.count(mob_old) == 1, "mobile row rule moved"
-    s = s.replace(mob_old, "    .assignment-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; position: relative; }\n"
-                  "    .assignment-row > .row-actions { position: absolute; top: 8px; right: 10px; }\n")
+    card_old = ("    .list-header { display: none; }\n"
+                "    .assignment-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }\n"
+                "    .assignment-row > .assignment-title { flex: 1 1 100%; order: 1; white-space: normal; }\n"
+                "    .assignment-row > .check-box { order: 0; }\n"
+                "    .assignment-row .type-badge { display: none; }\n"
+                "    .assignment-row .type-badge.in-person { display: inline-block; }\n")
+    assert s.count(card_old) == 1, "phone row rules moved"
+    s = s.replace(card_old, "")
+    mq = "  @media (max-width: 820px) {\n"
+    assert s.count(mq) == 1, "phone media query moved"
+    s = s.replace(mq, "  @media (max-width: 1080px) {\n"
+                  "    .list-header { display: none; }\n"
+                  "    .assignment-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }\n"
+                  "    .assignment-row > .assignment-title { flex: 1 1 calc(100% - 50px); order: 1; white-space: normal; }\n"
+                  "    .assignment-row > .row-actions { order: 2; }\n"
+                  "    .assignment-row > .check-box { order: 0; }\n"
+                  "    .assignment-row .type-badge { display: none; }\n"
+                  "    .assignment-row .type-badge.in-person { display: inline-block; }\n"
+                  "  }\n\n" + mq)
     cal_old = "  .cal-day.other-month { background: var(--bg); }\n"
     assert s.count(cal_old) == 1, "other-month rule moved"
     s = s.replace(cal_old, cal_old + "  .cal-day.other-month .cal-day-num { color: var(--faint); font-size: 10px; white-space: nowrap; }\n")
