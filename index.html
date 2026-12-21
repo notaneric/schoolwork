@@ -167,7 +167,7 @@
 
   /* List view */
   .assignment-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 30px; }
-  .assignment-row { display: grid; grid-template-columns: 22px minmax(0,1fr) 94px 72px 118px 76px 48px; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px 16px; cursor: pointer; transition: border-color .15s, background .15s, transform .12s, box-shadow .15s; border-left: 3px solid var(--row, var(--border)); }
+  .assignment-row { display: grid; grid-template-columns: 22px minmax(0,1fr) 94px 72px 152px 76px 48px; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px 16px; cursor: pointer; transition: border-color .15s, background .15s, transform .12s, box-shadow .15s; border-left: 3px solid var(--row, var(--border)); }
   .assignment-row:hover { border-color: var(--border-strong); border-left-color: var(--row, var(--accent)); background: var(--surface2); transform: translateX(2px); box-shadow: var(--shadow); }
   .assignment-row.overdue { border-left-color: var(--danger); }
   .assignment-row.due-soon { border-left-color: var(--warn); }
@@ -209,13 +209,14 @@
   .missed-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; background: rgba(239,68,68,0.13); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.28); text-transform: uppercase; white-space: nowrap; }
 
   /* List header */
-  .list-header { display: grid; grid-template-columns: 22px minmax(0,1fr) 94px 72px 118px 76px 48px; gap: 12px; padding: 4px 16px 10px; font-size: 10px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
+  .list-header { display: grid; grid-template-columns: 22px minmax(0,1fr) 94px 72px 152px 76px 48px; gap: 12px; padding: 4px 16px 10px; font-size: 10px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
 
   /* Calendar view */
   .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--border); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
   .cal-header { background: var(--surface); padding: 10px; text-align: center; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
   .cal-day { background: var(--surface); padding: 8px; min-height: 90px; }
   .cal-day.other-month { background: var(--bg); }
+  .cal-day.other-month .cal-day-num { color: var(--faint); font-size: 10px; white-space: nowrap; }
   .cal-day.today { background: rgba(99,102,241,0.08); }
   .cal-day-num { font-size: 12px; color: var(--muted); margin-bottom: 4px; font-family: var(--mono); }
   .cal-day.today .cal-day-num { color: var(--accent); font-weight: 700; }
@@ -306,7 +307,7 @@
   /* Empty state */
   .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
   .empty-state h3 { font-size: 16px; margin-bottom: 8px; color: var(--text); }
-  .empty-state p { font-size: 13px; margin-bottom: 20px; }
+  .empty-state p { font-size: 13px; margin: 0 auto 20px; max-width: 65ch; }
 
   /* Scrollbar */
   ::-webkit-scrollbar { width: 6px; }
@@ -421,7 +422,8 @@
     .focus-count-wrap { min-width: 0; width: 100%; flex-direction: row; align-items: center; justify-content: space-between; border-left: none; border-top: 1px solid var(--border); padding: 12px 18px; }
     .focus-countdown { font-size: 26px; }
     .list-header { display: none; }
-    .assignment-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+    .assignment-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; position: relative; }
+    .assignment-row > .row-actions { position: absolute; top: 8px; right: 10px; }
     .assignment-row > .assignment-title { flex: 1 1 100%; order: 1; white-space: normal; }
     .assignment-row > .check-box { order: 0; }
     .assignment-row .type-badge { display: none; }
@@ -715,11 +717,11 @@ const SPRING27_ITEMS = [
 function seed() {
   return {
     "courses": [
-      {"id": "para1101", "code": "PARA 1101", "name": "Introduction to Law & Ethics", "color": "#3B82F6", "instructor": "Antoinette France-Harris", "schedule": "Thu 6:30-9:00 PM, live on Teams", "room": "CSU Online / CRN 29132", "desc": "The legal system, the roles of attorneys and paralegals, case analysis, civil and criminal law, and legal ethics. Meets live on Microsoft Teams; no textbook."},
-      {"id": "csci1701", "code": "CSCI 1701", "name": "Cybersecurity Essentials", "color": "#059669", "instructor": "Aysha Rahman", "schedule": "Online, asynchronous", "room": "CSU Online / CRN 32236", "desc": "Security fundamentals through a required zyBooks eBook with labs, plus weekly quizzes, a midterm and a final, all in D2L."},
-      {"id": "engl2121", "code": "ENGL 2121", "name": "British Literature I", "color": "#EA580C", "instructor": "Matthew Carter", "schedule": "Online, asynchronous", "room": "CSU Online / CRN 29594", "desc": "British writing from the medieval period to the 18th century, from the Metrical Charms through Shakespeare to Equiano. Seven projects and a term paper, no exams; every text is free online."},
-      {"id": "lgst4801", "code": "LGST 4801", "name": "Communication Law & Ethics", "color": "#EC4899", "instructor": "Carolyn Walcott", "schedule": "Online, asynchronous", "room": "CSU Online / CRN 32397", "desc": "First Amendment law and media ethics (cross-listed as CMS 3400): libel, privacy, copyright and ethical reasoning, through forums, a film analysis, a recorded presentation and two D2L exams."},
-      {"id": "lgst4426", "code": "LGST 4426", "name": "Constitutional Law II: Civil Liberties", "color": "#A855F7", "instructor": "Brittney Walker", "schedule": "Online, asynchronous, Mar 15 to May 11", "room": "CSU Online / CRN 29168", "desc": "Civil liberties under the Bill of Rights: religion, speech and assembly, the Second and Fourth Amendments, due process and equal protection. An 8-week second-session course (cross-listed as POLS 4426)."}
+      {"id": "para1101", "code": "PARA 1101", "name": "Introduction to Law & Ethics", "color": "#60A5FA", "instructor": "Antoinette France-Harris", "schedule": "Thu 6:30-9:00 PM, live on Teams", "room": "CSU Online / CRN 29132", "desc": "The legal system, the roles of attorneys and paralegals, case analysis, civil and criminal law, and legal ethics. Meets live on Microsoft Teams; no textbook."},
+      {"id": "csci1701", "code": "CSCI 1701", "name": "Cybersecurity Essentials", "color": "#34D399", "instructor": "Aysha Rahman", "schedule": "Online, asynchronous", "room": "CSU Online / CRN 32236", "desc": "Security fundamentals through a required zyBooks eBook with labs, plus weekly quizzes, a midterm and a final, all in D2L."},
+      {"id": "engl2121", "code": "ENGL 2121", "name": "British Literature I", "color": "#FB923C", "instructor": "Matthew Carter", "schedule": "Online, asynchronous", "room": "CSU Online / CRN 29594", "desc": "British writing from the medieval period to the 18th century, from the Metrical Charms through Shakespeare to Equiano. Seven projects and a term paper, no exams; every text is free online."},
+      {"id": "lgst4801", "code": "LGST 4801", "name": "Communication Law & Ethics", "color": "#F472B6", "instructor": "Carolyn Walcott", "schedule": "Online, asynchronous", "room": "CSU Online / CRN 32397", "desc": "First Amendment law and media ethics (cross-listed as CMS 3400): libel, privacy, copyright and ethical reasoning, through forums, a film analysis, a recorded presentation and two D2L exams."},
+      {"id": "lgst4426", "code": "LGST 4426", "name": "Constitutional Law II: Civil Liberties", "color": "#C084FC", "instructor": "Brittney Walker", "schedule": "Online, asynchronous, Mar 15 to May 11", "room": "CSU Online / CRN 29168", "desc": "Civil liberties under the Bill of Rights: religion, speech and assembly, the Second and Fourth Amendments, due process and equal protection. An 8-week second-session course (cross-listed as POLS 4426)."}
     ],
     "topics": [...SPRING27_TOPICS],
     "assignments": [...SPRING27_ITEMS],
@@ -1587,7 +1589,7 @@ function renderResources() {
 
   if (!COURSE_FILES.length) {
     return emptyState('No course files yet',
-      'Handouts and lecture files get added here once D2L posts them (from Jan 9). Dated deadlines are on the Dashboard and Calendar; any without a date yet are listed under Deadline unknown on the Dashboard. Last term is archived at <a href="fall2026.html" style="color:var(--accent-2)">the Fall 2026 dashboard</a>.');
+      'Handouts and lecture files get added here once D2L posts them (from Jan 9). Dated deadlines are on the Dashboard and Calendar; any without a date yet are listed under "Deadline unknown" on the Dashboard. Last term is archived at <a href="fall2026.html" style="color:var(--accent-2)">the Fall 2026 dashboard</a>.');
   }
 
   function fileBtn(base, f) {

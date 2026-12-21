@@ -36,19 +36,19 @@ PARA_DUE = "Due on D2L before class, 6:30 PM. Late work loses 10% a day and is z
 D2L_DATE = "The posted syllabus is still the Fall 2026 copy, so the Spring date is only in D2L. Read it there once the course opens Jan 9."
 
 COURSES = [
-    {"id": "para1101", "code": "PARA 1101", "name": "Introduction to Law & Ethics", "color": "#3B82F6",
+    {"id": "para1101", "code": "PARA 1101", "name": "Introduction to Law & Ethics", "color": "#60A5FA",
      "instructor": "Antoinette France-Harris", "schedule": "Thu 6:30-9:00 PM, live on Teams", "room": "CSU Online / CRN 29132",
      "desc": "The legal system, the roles of attorneys and paralegals, case analysis, civil and criminal law, and legal ethics. Meets live on Microsoft Teams; no textbook."},
-    {"id": "csci1701", "code": "CSCI 1701", "name": "Cybersecurity Essentials", "color": "#059669",
+    {"id": "csci1701", "code": "CSCI 1701", "name": "Cybersecurity Essentials", "color": "#34D399",
      "instructor": "Aysha Rahman", "schedule": "Online, asynchronous", "room": "CSU Online / CRN 32236",
      "desc": "Security fundamentals through a required zyBooks eBook with labs, plus weekly quizzes, a midterm and a final, all in D2L."},
-    {"id": "engl2121", "code": "ENGL 2121", "name": "British Literature I", "color": "#EA580C",
+    {"id": "engl2121", "code": "ENGL 2121", "name": "British Literature I", "color": "#FB923C",
      "instructor": "Matthew Carter", "schedule": "Online, asynchronous", "room": "CSU Online / CRN 29594",
      "desc": "British writing from the medieval period to the 18th century, from the Metrical Charms through Shakespeare to Equiano. Seven projects and a term paper, no exams; every text is free online."},
-    {"id": "lgst4801", "code": "LGST 4801", "name": "Communication Law & Ethics", "color": "#EC4899",
+    {"id": "lgst4801", "code": "LGST 4801", "name": "Communication Law & Ethics", "color": "#F472B6",
      "instructor": "Carolyn Walcott", "schedule": "Online, asynchronous", "room": "CSU Online / CRN 32397",
      "desc": "First Amendment law and media ethics (cross-listed as CMS 3400): libel, privacy, copyright and ethical reasoning, through forums, a film analysis, a recorded presentation and two D2L exams."},
-    {"id": "lgst4426", "code": "LGST 4426", "name": "Constitutional Law II: Civil Liberties", "color": "#A855F7",
+    {"id": "lgst4426", "code": "LGST 4426", "name": "Constitutional Law II: Civil Liberties", "color": "#C084FC",
      "instructor": "Brittney Walker", "schedule": "Online, asynchronous, Mar 15 to May 11", "room": "CSU Online / CRN 29168",
      "desc": "Civil liberties under the Bill of Rights: religion, speech and assembly, the Second and Fourth Amendments, due process and equal protection. An 8-week second-session course (cross-listed as POLS 4426)."},
 ]
@@ -313,7 +313,7 @@ def main():
                  "materials are released and added. Your class times, rooms, and finals are already tracked in the Dashboard and Calendar.');")
     assert s.count(old_empty) == 1, "Resources empty state moved"
     s = s.replace(old_empty, "return emptyState('No course files yet',\n      'Handouts and lecture files get added here once D2L posts them (from Jan 9). "
-                  "Dated deadlines are on the Dashboard and Calendar; any without a date yet are listed under Deadline unknown on the Dashboard. Last term is archived at "
+                  "Dated deadlines are on the Dashboard and Calendar; any without a date yet are listed under \"Deadline unknown\" on the Dashboard. Last term is archived at "
                   "<a href=\"fall2026.html\" style=\"color:var(--accent-2)\">the Fall 2026 dashboard</a>.');")
 
     # Calendar: a cell from the next or previous month showed its items with no date number (Feb 4's
@@ -330,6 +330,23 @@ def main():
                   "    : ', ' + date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });\n"
                   "  if (cal === 1) return 'Tomorrow' + at;\n  if (cal < 7) return `${cal}d` + at;\n"
                   "  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + at;\n}")
+    # Second visual pass: a label with a time ("Tomorrow, 9:00 PM") is up to 149px, so the Due column grows
+    # from 118px; on phones the row's actions sit top-right instead of wrapping onto a blank line; dates
+    # printed in other-month calendar cells read as secondary; empty-state text keeps a readable measure.
+    grid_old = "grid-template-columns: 22px minmax(0,1fr) 94px 72px 118px 76px 48px;"
+    assert s.count(grid_old) == 2, "row and header grids moved"
+    s = s.replace(grid_old, "grid-template-columns: 22px minmax(0,1fr) 94px 72px 152px 76px 48px;")
+    mob_old = "    .assignment-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }\n"
+    assert s.count(mob_old) == 1, "mobile row rule moved"
+    s = s.replace(mob_old, "    .assignment-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; position: relative; }\n"
+                  "    .assignment-row > .row-actions { position: absolute; top: 8px; right: 10px; }\n")
+    cal_old = "  .cal-day.other-month { background: var(--bg); }\n"
+    assert s.count(cal_old) == 1, "other-month rule moved"
+    s = s.replace(cal_old, cal_old + "  .cal-day.other-month .cal-day-num { color: var(--faint); font-size: 10px; white-space: nowrap; }\n")
+    es_old = "  .empty-state p { font-size: 13px; margin-bottom: 20px; }\n"
+    assert s.count(es_old) == 1, "empty-state rule moved"
+    s = s.replace(es_old, "  .empty-state p { font-size: 13px; margin: 0 auto 20px; max-width: 65ch; }\n")
+
     # Calendar chips are told apart by color alone; the hover title now names the course.
     old_tip = "onclick=\"openEditModal('${a.id}')\" title=\"${a.title}\">${a.title}</div>"
     assert s.count(old_tip) == 1, "calendar chip markup moved"

@@ -99,6 +99,8 @@ def main():
         pg.wait_for_timeout(150)
         labels = pg.eval_on_selector_all(".due-date", "e => e.map(x => x.textContent.trim())")
         ok("[1] list due labels print a 6:30 PM cutoff", any(l.endswith(", 6:30 PM") for l in labels), labels[:6])
+        spill = pg.eval_on_selector_all(".assignment-row .due-date", "e => e.filter(x => { const n = x.nextElementSibling; return n && x.getBoundingClientRect().right > n.getBoundingClientRect().left + 0.5; }).map(x => x.textContent.trim())")
+        ok("[1] 1366px: no due label runs into the next column", not spill, spill[:4])
         ok("[1] list due labels never print 11:59", not any("11:59" in l for l in labels), [l for l in labels if "11:59" in l][:3])
         ok("[1] no view says In person", not any("In person" in t for t in txt.values()))
         ok("[1] the oral presentation is tagged Live on Teams", "Live on Teams" in txt["list"])
@@ -163,6 +165,10 @@ def main():
             if w > 391:
                 wide[v] = w
         ok("[4] 390px: no view scrolls sideways", not wide, wide)
+        pg.evaluate("setView('list')")
+        pg.wait_for_timeout(150)
+        pos = pg.eval_on_selector_all(".assignment-row > .row-actions", "e => [...new Set(e.map(x => getComputedStyle(x).position))]")
+        ok("[4] 390px: row actions sit top-right, out of the wrapping chips", pos == ["absolute"], pos)
         ok("[4] no console errors", not errs, errs[:3])
         ctx.close()
         b.close()
