@@ -5,7 +5,7 @@
   python tools/verify_spring2027.py --control       # runs the checks on the Fall page as index.html: must FAIL
 
 Devices: [1] fresh, [2] a Fall device (Fall data made by loading the real fall2026.html first), [3] a device
-whose Spring card Eric marked submitted (must survive two reloads), [4] a 390px phone, [5] list rows from 360 to 1920px, [6] course-colored text on both themes. The dates checked are
+whose Spring card Eric marked submitted (must survive two reloads), [4] a 390px phone, [5] list rows from 360 to 1920px, [6] course-colored text on six views (with a filter, five calendar months) in both themes. The dates checked are
 the course deadlines on Boris's Google Calendar (.boris/scripts/school_calendar_spring2027.py v2).
 """
 import functools, http.server, json, pathlib, subprocess, sys, threading
@@ -53,7 +53,7 @@ CONTRAST = """() => {
   const lin = x => x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
   const lum = c => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
   const bad = []; let worst = 99, n = 0;
-  for (const el of document.querySelectorAll('.course-tag, .course-code, .course-stat-val, .prof-tag')) {
+  for (const el of document.querySelectorAll('.course-tag, .course-code, .course-stat-val, .prof-tag, .prof-badge, .cal-item, .filter-chip.active')) {
     if (!el.offsetParent || el.closest('.done, .missed') || !el.textContent.trim()) continue;
     if (/color:\\s*var\\(/.test(el.getAttribute('style') || '')) continue;  // Pending/Done counts use status colors
     const layers = [];
@@ -262,10 +262,24 @@ def main():
         for theme in ("dark", "light"):
             if theme == "light":
                 pg.evaluate("toggleTheme()")
-            for v in ("dashboard", "list", "courses", "instructors"):
-                pg.evaluate(f"setView('{v}')")
+            for v in ("dashboard", "list", "filtered", "courses", "instructors", "calendar"):
+                pg.evaluate(f"setView('{'list' if v == 'filtered' else v}')")
                 pg.wait_for_timeout(150)
-                r = pg.evaluate(CONTRAST)
+                if v == "filtered":  # the active course chip takes the course color
+                    pg.evaluate("setFilter((db.courses.find(c => c.code === 'CSCI 1701') || db.courses[0]).id)")
+                    pg.wait_for_timeout(150)
+                if v == "calendar":  # the course-start chips sit in January and March
+                    rs = []
+                    for _ in range(5):
+                        pg.evaluate("calNav(1)")
+                        pg.wait_for_timeout(120)
+                        rs.append(pg.evaluate(CONTRAST))
+                    pg.evaluate("calNav(-5)")
+                    r = {"bad": [x for q in rs for x in q["bad"]], "n": sum(q["n"] for q in rs), "worst": min(q["worst"] for q in rs)}
+                else:
+                    r = pg.evaluate(CONTRAST)
+                if v == "filtered":
+                    pg.evaluate("setFilter('all')")
                 worst[f"{theme}/{v}"] = (r["n"], r["worst"])
                 if r["bad"] or not r["n"]:
                     low[f"{theme}/{v}"] = r["bad"][:3] or ["nothing checked"]

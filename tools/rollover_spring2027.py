@@ -331,13 +331,16 @@ def main():
                   "  if (cal === 1) return 'Tomorrow' + at;\n  if (cal < 7) return `${cal}d` + at;\n"
                   "  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + at;\n}")
     # Visual passes 2 and 3: due labels carry a time, and the longest ("Tomorrow, 12:30 PM") is 156px, so the
-    # Due column grows from 118px to 160px; "Live on Teams" is 84px, so the Type column grows from 72px to 88px.
+    # Due column grows from 118px to 160px; "Live on Teams" is 84px, so the Type column grows from 72px to 92px and that badge pads 7px.
     # The grid then left titles 0-148px wide between 821 and 1024px and cut 12 of 48 at 1081px, so rows switch
     # to the card layout below 1200px, where the row buttons share the title's line (they used to wrap onto a
     # blank line). Dates printed in other-month calendar cells read as secondary; empty-state text keeps a measure.
     grid_old = "grid-template-columns: 22px minmax(0,1fr) 94px 72px 118px 76px 48px;"
     assert s.count(grid_old) == 2, "row and header grids moved"
-    s = s.replace(grid_old, "grid-template-columns: 22px minmax(0,1fr) 94px 88px 160px 76px 48px;")
+    s = s.replace(grid_old, "grid-template-columns: 22px minmax(0,1fr) 94px 92px 160px 76px 48px;")
+    badge_old = "  .type-badge.in-person { background: rgba(99,102,241,0.14); color: var(--accent-2); white-space: nowrap; text-transform: none; }\n"
+    assert s.count(badge_old) == 1, "live badge rule moved"
+    s = s.replace(badge_old, badge_old.replace("text-transform: none; }", "text-transform: none; padding: 3px 7px; }"))
     card_old = ("    .list-header { display: none; }\n"
                 "    .assignment-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }\n"
                 "    .assignment-row > .assignment-title { flex: 1 1 100%; order: 1; white-space: normal; }\n"
@@ -364,9 +367,10 @@ def main():
     assert s.count(es_old) == 1, "empty-state rule moved"
     s = s.replace(es_old, "  .empty-state p { font-size: 13px; margin: 0 auto 20px; max-width: 58ch; text-wrap: pretty; }\n")
 
-    # Course colors are picked for the default dark theme; on the light theme they fell to 1.71-2.30:1. Every
-    # place a course color becomes text also carries it as --cc, and the light theme mixes it half-way toward
-    # the text color (worst 4.85:1, CSCI's green).
+    # Course colors are picked for the default dark theme; on the light theme they fell to 1.38-2.36:1. Every
+    # place a course color becomes text also carries it as --cc. The light theme gives each Spring color a
+    # picked darker shade of the same hue (worst 4.6:1, on the active filter chip over the page background); any other color, say
+    # one Eric picks later, is mixed half-way toward the text color instead.
     for site in ('<span class="course-tag" style="background:${color}22;color:${color}">',
                  '<div class="course-code" style="color:${c.color}">',
                  '<div class="course-stat-val" style="color:${c.color}">',
@@ -375,9 +379,17 @@ def main():
         assert s.count(site) == 1, f"course color text site moved: {site}"
         var = site.rsplit("color:", 1)[1].rstrip('">')
         s = s.replace(site, site[:-2] + ";--cc:" + var + '">')
+    for old, new in (('style="background:${color}18;color:${color};font-size:10px;', 'style="background:${color}18;color:${color};--cc:${color};font-size:10px;'),
+                     ('style="background:${color}1A;color:${color};border:1px solid ${color}44"', 'style="background:${color}1A;color:${color};--cc:${color};border:1px solid ${color}44"'),
+                     ("'border-color:'+c.color+';color:'+c.color:''", "'border-color:'+c.color+';color:'+c.color+';--cc:'+c.color:''")):
+        assert s.count(old) == 1, f"course color text site moved: {old}"
+        s = s.replace(old, new)
     lt = '  :root[data-theme="light"] .due-date.soon { color: #B45309; }\n'
     assert s.count(lt) == 1, "light theme rules moved"
-    s = s.replace(lt, lt + '  :root[data-theme="light"] [style*="--cc:"] { color: color-mix(in oklab, var(--cc) 50%, var(--text)) !important; }\n')
+    shades = {"#60A5FA": "#1D4ED8", "#34D399": "#006C4C", "#FB923C": "#AF2E00", "#F472B6": "#B80D59", "#C084FC": "#7E22CE"}
+    assert set(shades) == {c["color"] for c in COURSES}, "a Spring course color has no light shade"
+    s = s.replace(lt, lt + '  :root[data-theme="light"] [style*="--cc:"] { color: color-mix(in oklab, var(--cc) 50%, var(--text)) !important; }\n'
+                  + "".join(f'  :root[data-theme="light"] [style*="--cc:{k}" i] {{ color: {v} !important; }}\n' for k, v in shades.items()))
 
     # Calendar chips are told apart by color alone; the hover title now names the course.
     old_tip = "onclick=\"openEditModal('${a.id}')\" title=\"${a.title}\">${a.title}</div>"

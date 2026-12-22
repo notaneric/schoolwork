@@ -77,6 +77,11 @@
   :root[data-theme="light"] .due-date.overdue { color: #B91C1C; }
   :root[data-theme="light"] .due-date.soon { color: #B45309; }
   :root[data-theme="light"] [style*="--cc:"] { color: color-mix(in oklab, var(--cc) 50%, var(--text)) !important; }
+  :root[data-theme="light"] [style*="--cc:#60A5FA" i] { color: #1D4ED8 !important; }
+  :root[data-theme="light"] [style*="--cc:#34D399" i] { color: #006C4C !important; }
+  :root[data-theme="light"] [style*="--cc:#FB923C" i] { color: #AF2E00 !important; }
+  :root[data-theme="light"] [style*="--cc:#F472B6" i] { color: #B80D59 !important; }
+  :root[data-theme="light"] [style*="--cc:#C084FC" i] { color: #7E22CE !important; }
   :root[data-theme="light"] .missed-badge { color: #B91C1C; }
   :root[data-theme="light"] .focus-card.urgent .focus-label { color: #B91C1C; }
   :root[data-theme="light"] .focus-skip { color: #B91C1C; }
@@ -168,7 +173,7 @@
 
   /* List view */
   .assignment-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 30px; }
-  .assignment-row { display: grid; grid-template-columns: 22px minmax(0,1fr) 94px 88px 160px 76px 48px; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px 16px; cursor: pointer; transition: border-color .15s, background .15s, transform .12s, box-shadow .15s; border-left: 3px solid var(--row, var(--border)); }
+  .assignment-row { display: grid; grid-template-columns: 22px minmax(0,1fr) 94px 92px 160px 76px 48px; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px 16px; cursor: pointer; transition: border-color .15s, background .15s, transform .12s, box-shadow .15s; border-left: 3px solid var(--row, var(--border)); }
   .assignment-row:hover { border-color: var(--border-strong); border-left-color: var(--row, var(--accent)); background: var(--surface2); transform: translateX(2px); box-shadow: var(--shadow); }
   .assignment-row.overdue { border-left-color: var(--danger); }
   .assignment-row.due-soon { border-left-color: var(--warn); }
@@ -188,7 +193,7 @@
   .assignment-title.strikethrough { text-decoration: line-through; color: var(--muted); }
   .course-tag { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 3px 9px; border-radius: 5px; font-size: 11px; font-weight: 700; font-family: var(--mono); letter-spacing: 0.02em; white-space: nowrap; }
   .type-badge { padding: 3px 9px; border-radius: 5px; font-size: 10.5px; font-weight: 600; background: var(--surface2); color: var(--muted); text-transform: capitalize; text-align: center; letter-spacing: 0.02em; }
-  .type-badge.in-person { background: rgba(99,102,241,0.14); color: var(--accent-2); white-space: nowrap; text-transform: none; }
+  .type-badge.in-person { background: rgba(99,102,241,0.14); color: var(--accent-2); white-space: nowrap; text-transform: none; padding: 3px 7px; }
   .due-date { display: inline-flex; align-items: center; gap: 6px; justify-self: start; font-size: 11.5px; font-weight: 600; font-family: var(--mono); color: var(--muted); background: var(--surface2); border: 1px solid var(--border); padding: 4px 9px; border-radius: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .due-date::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--faint); flex-shrink: 0; }
   .due-date.overdue { color: #FCA5A5; background: rgba(239,68,68,0.13); border-color: rgba(239,68,68,0.32); }
@@ -210,7 +215,7 @@
   .missed-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; background: rgba(239,68,68,0.13); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.28); text-transform: uppercase; white-space: nowrap; }
 
   /* List header */
-  .list-header { display: grid; grid-template-columns: 22px minmax(0,1fr) 94px 88px 160px 76px 48px; gap: 12px; padding: 4px 16px 10px; font-size: 10px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
+  .list-header { display: grid; grid-template-columns: 22px minmax(0,1fr) 94px 92px 160px 76px 48px; gap: 12px; padding: 4px 16px 10px; font-size: 10px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
 
   /* Calendar view */
   .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--border); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
@@ -1345,7 +1350,7 @@ function renderList() {
   return `
     <div class="filter-bar">
       <button class="filter-chip ${filterCourse === 'all' ? 'active' : ''}" onclick="setFilter('all')">All Courses</button>
-      ${db.courses.map(c => `<button class="filter-chip ${filterCourse === c.id ? 'active' : ''}" onclick="setFilter('${c.id}')" style="${filterCourse===c.id?'border-color:'+c.color+';color:'+c.color:''}">${c.code}</button>`).join('')}
+      ${db.courses.map(c => `<button class="filter-chip ${filterCourse === c.id ? 'active' : ''}" onclick="setFilter('${c.id}')" style="${filterCourse===c.id?'border-color:'+c.color+';color:'+c.color+';--cc:'+c.color:''}">${c.code}</button>`).join('')}
     </div>
     ${items.length ? `
     <div class="list-header">
@@ -1398,7 +1403,7 @@ function renderCalendar() {
         const course = db.courses.find(c => c.id === t.courseId);
         const color = course ? course.color : '#6366F1';
         const label = t.label || (t.number != null ? `T${t.number}` : 'Exam');
-        return `<div class="cal-item" style="background:${color}18;color:${color};font-size:10px;font-weight:700;letter-spacing:0.04em;border:1px solid ${color}35" title="Begins: ${t.title}">${label} begins</div>`;
+        return `<div class="cal-item" style="background:${color}18;color:${color};--cc:${color};font-size:10px;font-weight:700;letter-spacing:0.04em;border:1px solid ${color}35" title="Begins: ${t.title}">${label} begins</div>`;
       }).join('')}
       ${dayAssignments.map(a => {
         const course = db.courses.find(c => c.id === a.courseId);
@@ -1560,7 +1565,7 @@ function renderInstructors() {
           <div class="prof-tags">${prof.tags.map(t => `<span class="prof-tag" style="background:${color}20;color:${color};--cc:${color}">${t}</span>`).join('')}</div>
         </div>
         <div style="text-align:right;flex-shrink:0">
-          <div class="prof-badge" style="background:${color}1A;color:${color};border:1px solid ${color}44">${course ? course.code : prof.courseId}</div>
+          <div class="prof-badge" style="background:${color}1A;color:${color};--cc:${color};border:1px solid ${color}44">${course ? course.code : prof.courseId}</div>
           <div class="prof-course-name">${course ? course.name : ''}</div>
         </div>
       </div>
