@@ -5,7 +5,7 @@
   python tools/verify_spring2027.py --control       # runs the checks on the Fall page as index.html: must FAIL
 
 Devices: [1] fresh, [2] a Fall device (Fall data made by loading the real fall2026.html first), [3] a device
-whose Spring card Eric marked submitted (must survive two reloads), [4] a 390px phone, [5] list rows from 360 to 1920px. The dates checked are
+whose Spring card Eric marked submitted (must survive two reloads), [4] a 390px phone, [5] list rows from 360 to 1920px, [6] course-colored text on both themes. The dates checked are
 the course deadlines on Boris's Google Calendar (.boris/scripts/school_calendar_spring2027.py v2).
 """
 import functools, http.server, json, pathlib, subprocess, sys, threading
@@ -39,9 +39,48 @@ def serve(root):
 
 # Every visible list row: the title keeps >= 180px; in the grid the due label stays in its column; in the card
 # layout the row buttons sit on the title's line (not a line of their own) and cover no other part of the row.
+# Every visible element whose text takes a course color: its contrast against the backgrounds actually under it
+# (tinted tags composited over the first opaque ancestor). Rows faded on purpose (done, missed) are skipped.
+CONTRAST = """() => {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 1;
+  const cx = cv.getContext('2d', { willReadFrequently: true });
+  const col = c => {
+    const m = c.match(/^rgba?\\(([^)]+)\\)/);
+    if (m) { const p = m[1].split(/[ ,\\/]+/).filter(Boolean).map(Number); return [p[0] / 255, p[1] / 255, p[2] / 255, p.length > 3 ? p[3] : 1]; }
+    cx.clearRect(0, 0, 1, 1); cx.fillStyle = '#000'; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1);
+    const d = cx.getImageData(0, 0, 1, 1).data; return [d[0] / 255, d[1] / 255, d[2] / 255, d[3] / 255];
+  };
+  const lin = x => x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+  const lum = c => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
+  const bad = []; let worst = 99, n = 0;
+  for (const el of document.querySelectorAll('.course-tag, .course-code, .course-stat-val, .prof-tag')) {
+    if (!el.offsetParent || el.closest('.done, .missed') || !el.textContent.trim()) continue;
+    if (/color:\\s*var\\(/.test(el.getAttribute('style') || '')) continue;  // Pending/Done counts use status colors
+    const layers = [];
+    for (let e = el; e; e = e.parentElement) { const c = col(getComputedStyle(e).backgroundColor); if (c[3] > 0) { layers.push(c); if (c[3] > 0.99) break; } }
+    let bg = [1, 1, 1];
+    for (const l of layers.reverse()) bg = bg.map((x, i) => l[3] * l[i] + (1 - l[3]) * x);
+    const [a, b] = [lum(col(getComputedStyle(el).color)), lum(bg)].sort((x, y) => y - x);
+    const r = (a + 0.05) / (b + 0.05);
+    n++; worst = Math.min(worst, r);
+    if (r < 4.5) bad.push(el.className.split(' ')[0] + ' ' + el.textContent.trim().slice(0, 10) + ' ' + r.toFixed(2));
+  }
+  return { bad, n, worst: +worst.toFixed(2) };
+}"""
+
+
 ROW_GEOMETRY = """() => {
   const bad = [];
   if (document.documentElement.scrollWidth > document.documentElement.clientWidth) bad.push('page scrolls sideways');
+  // the longest label formatDue can print must fit the Due column too, not only the labels the data has today
+  const g = [...document.querySelectorAll('.assignment-row')].find(x => x.offsetParent && getComputedStyle(x).display === 'grid');
+  const gd = g && g.querySelector('.due-date'), gn = gd && gd.nextElementSibling;
+  if (gd && gn) {
+    const keep = gd.innerHTML;
+    gd.textContent = 'Tomorrow, 12:30 PM';
+    if (gd.getBoundingClientRect().right > gn.getBoundingClientRect().left - parseFloat(getComputedStyle(g).columnGap) + 0.5) bad.push('the longest due label (Tomorrow, 12:30 PM) leaves its column');
+    gd.innerHTML = keep;
+  }
   for (const r of [...document.querySelectorAll('.assignment-row')].filter(x => x.offsetParent)) {
     const t = r.querySelector('.assignment-title'), act = r.querySelector(':scope > .row-actions');
     const name = t ? t.textContent.trim().slice(0, 28) : '?';
@@ -50,7 +89,9 @@ ROW_GEOMETRY = """() => {
     if (tr.width < 180) bad.push(name + ': title ' + Math.round(tr.width) + 'px');
     if (getComputedStyle(r).display === 'grid') {
       const d = r.querySelector('.due-date'), n = d && d.nextElementSibling;
-      if (d && n && d.getBoundingClientRect().right > n.getBoundingClientRect().left + 0.5) bad.push(name + ': due label runs on');
+      if (d && n && d.getBoundingClientRect().right > n.getBoundingClientRect().left - parseFloat(getComputedStyle(r).columnGap) + 0.5) bad.push(name + ': due label leaves its column');
+      for (const c of r.children)
+        if (c !== t && c.offsetParent && c.scrollWidth > c.clientWidth + 1) bad.push(name + ': ' + String(c.className || c.tagName).slice(0, 20) + ' overflows its column');
     } else if (act) {
       const ar = act.getBoundingClientRect();
       if (ar.bottom <= tr.top || ar.top >= tr.bottom) bad.push(name + ': buttons off the title line');
@@ -201,7 +242,7 @@ def main():
         ctx.close()
         # [5] list rows from phone to wide desktop
         geo = {}
-        for vw in (360, 390, 820, 900, 1024, 1080, 1081, 1366, 1920):
+        for vw in (360, 390, 820, 900, 1024, 1200, 1201, 1366, 1920):
             ctx, pg, _ = device(vw)
             pg.goto(base + "index.html")
             pg.wait_for_load_state("networkidle")
@@ -211,7 +252,26 @@ def main():
             if bad:
                 geo[vw] = bad[:3] + ([f"+{len(bad) - 3} more"] if len(bad) > 3 else [])
             ctx.close()
-        ok("[5] rows at 360-1920px: titles >= 180px, due labels fit, buttons on the title line covering nothing", not geo, geo)
+        ok("[5] rows at 360-1920px: titles >= 180px, columns hold their content, buttons on the title line covering nothing", not geo, geo)
+
+        # [6] text in a course color keeps 4.5:1 on both themes
+        ctx, pg, _ = device(1366)
+        pg.goto(base + "index.html")
+        pg.wait_for_load_state("networkidle")
+        low, worst = {}, {}
+        for theme in ("dark", "light"):
+            if theme == "light":
+                pg.evaluate("toggleTheme()")
+            for v in ("dashboard", "list", "courses", "instructors"):
+                pg.evaluate(f"setView('{v}')")
+                pg.wait_for_timeout(150)
+                r = pg.evaluate(CONTRAST)
+                worst[f"{theme}/{v}"] = (r["n"], r["worst"])
+                if r["bad"] or not r["n"]:
+                    low[f"{theme}/{v}"] = r["bad"][:3] or ["nothing checked"]
+        ctx.close()
+        print("    course-color text (count, worst ratio):", worst)
+        ok("[6] course-colored text >= 4.5:1 on dark and light themes", not low, low)
         b.close()
     if srv:
         srv.shutdown()

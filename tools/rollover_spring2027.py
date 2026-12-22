@@ -330,13 +330,14 @@ def main():
                   "    : ', ' + date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });\n"
                   "  if (cal === 1) return 'Tomorrow' + at;\n  if (cal < 7) return `${cal}d` + at;\n"
                   "  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + at;\n}")
-    # Second visual pass: a label with a time ("Tomorrow, 9:00 PM") is up to 149px, so the Due column grows
-    # from 118px. The grid then left the title 0-148px wide between 821 and 1024px, so rows switch to the
-    # card layout below 1080px, where the row buttons share the title's line (they used to wrap onto a blank
-    # line). Dates printed in other-month calendar cells read as secondary; empty-state text keeps a measure.
+    # Visual passes 2 and 3: due labels carry a time, and the longest ("Tomorrow, 12:30 PM") is 156px, so the
+    # Due column grows from 118px to 160px; "Live on Teams" is 84px, so the Type column grows from 72px to 88px.
+    # The grid then left titles 0-148px wide between 821 and 1024px and cut 12 of 48 at 1081px, so rows switch
+    # to the card layout below 1200px, where the row buttons share the title's line (they used to wrap onto a
+    # blank line). Dates printed in other-month calendar cells read as secondary; empty-state text keeps a measure.
     grid_old = "grid-template-columns: 22px minmax(0,1fr) 94px 72px 118px 76px 48px;"
     assert s.count(grid_old) == 2, "row and header grids moved"
-    s = s.replace(grid_old, "grid-template-columns: 22px minmax(0,1fr) 94px 72px 152px 76px 48px;")
+    s = s.replace(grid_old, "grid-template-columns: 22px minmax(0,1fr) 94px 88px 160px 76px 48px;")
     card_old = ("    .list-header { display: none; }\n"
                 "    .assignment-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }\n"
                 "    .assignment-row > .assignment-title { flex: 1 1 100%; order: 1; white-space: normal; }\n"
@@ -347,7 +348,7 @@ def main():
     s = s.replace(card_old, "")
     mq = "  @media (max-width: 820px) {\n"
     assert s.count(mq) == 1, "phone media query moved"
-    s = s.replace(mq, "  @media (max-width: 1080px) {\n"
+    s = s.replace(mq, "  @media (max-width: 1200px) {\n"
                   "    .list-header { display: none; }\n"
                   "    .assignment-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }\n"
                   "    .assignment-row > .assignment-title { flex: 1 1 calc(100% - 50px); order: 1; white-space: normal; }\n"
@@ -361,7 +362,22 @@ def main():
     s = s.replace(cal_old, cal_old + "  .cal-day.other-month .cal-day-num { color: var(--faint); font-size: 10px; white-space: nowrap; }\n")
     es_old = "  .empty-state p { font-size: 13px; margin-bottom: 20px; }\n"
     assert s.count(es_old) == 1, "empty-state rule moved"
-    s = s.replace(es_old, "  .empty-state p { font-size: 13px; margin: 0 auto 20px; max-width: 65ch; }\n")
+    s = s.replace(es_old, "  .empty-state p { font-size: 13px; margin: 0 auto 20px; max-width: 58ch; text-wrap: pretty; }\n")
+
+    # Course colors are picked for the default dark theme; on the light theme they fell to 1.71-2.30:1. Every
+    # place a course color becomes text also carries it as --cc, and the light theme mixes it half-way toward
+    # the text color (worst 4.85:1, CSCI's green).
+    for site in ('<span class="course-tag" style="background:${color}22;color:${color}">',
+                 '<div class="course-code" style="color:${c.color}">',
+                 '<div class="course-stat-val" style="color:${c.color}">',
+                 '<span class="prof-tag" style="background:${color}20;color:${color}">',
+                 '<span class="course-tag" style="background:${course.color}22;color:${course.color}">'):
+        assert s.count(site) == 1, f"course color text site moved: {site}"
+        var = site.rsplit("color:", 1)[1].rstrip('">')
+        s = s.replace(site, site[:-2] + ";--cc:" + var + '">')
+    lt = '  :root[data-theme="light"] .due-date.soon { color: #B45309; }\n'
+    assert s.count(lt) == 1, "light theme rules moved"
+    s = s.replace(lt, lt + '  :root[data-theme="light"] [style*="--cc:"] { color: color-mix(in oklab, var(--cc) 50%, var(--text)) !important; }\n')
 
     # Calendar chips are told apart by color alone; the hover title now names the course.
     old_tip = "onclick=\"openEditModal('${a.id}')\" title=\"${a.title}\">${a.title}</div>"

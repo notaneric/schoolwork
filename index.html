@@ -76,6 +76,7 @@
   :root[data-theme="light"] .tab.active { color: var(--text); }
   :root[data-theme="light"] .due-date.overdue { color: #B91C1C; }
   :root[data-theme="light"] .due-date.soon { color: #B45309; }
+  :root[data-theme="light"] [style*="--cc:"] { color: color-mix(in oklab, var(--cc) 50%, var(--text)) !important; }
   :root[data-theme="light"] .missed-badge { color: #B91C1C; }
   :root[data-theme="light"] .focus-card.urgent .focus-label { color: #B91C1C; }
   :root[data-theme="light"] .focus-skip { color: #B91C1C; }
@@ -167,7 +168,7 @@
 
   /* List view */
   .assignment-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 30px; }
-  .assignment-row { display: grid; grid-template-columns: 22px minmax(0,1fr) 94px 72px 152px 76px 48px; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px 16px; cursor: pointer; transition: border-color .15s, background .15s, transform .12s, box-shadow .15s; border-left: 3px solid var(--row, var(--border)); }
+  .assignment-row { display: grid; grid-template-columns: 22px minmax(0,1fr) 94px 88px 160px 76px 48px; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px 16px; cursor: pointer; transition: border-color .15s, background .15s, transform .12s, box-shadow .15s; border-left: 3px solid var(--row, var(--border)); }
   .assignment-row:hover { border-color: var(--border-strong); border-left-color: var(--row, var(--accent)); background: var(--surface2); transform: translateX(2px); box-shadow: var(--shadow); }
   .assignment-row.overdue { border-left-color: var(--danger); }
   .assignment-row.due-soon { border-left-color: var(--warn); }
@@ -209,7 +210,7 @@
   .missed-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; background: rgba(239,68,68,0.13); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.28); text-transform: uppercase; white-space: nowrap; }
 
   /* List header */
-  .list-header { display: grid; grid-template-columns: 22px minmax(0,1fr) 94px 72px 152px 76px 48px; gap: 12px; padding: 4px 16px 10px; font-size: 10px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
+  .list-header { display: grid; grid-template-columns: 22px minmax(0,1fr) 94px 88px 160px 76px 48px; gap: 12px; padding: 4px 16px 10px; font-size: 10px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
 
   /* Calendar view */
   .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--border); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
@@ -307,7 +308,7 @@
   /* Empty state */
   .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
   .empty-state h3 { font-size: 16px; margin-bottom: 8px; color: var(--text); }
-  .empty-state p { font-size: 13px; margin: 0 auto 20px; max-width: 65ch; }
+  .empty-state p { font-size: 13px; margin: 0 auto 20px; max-width: 58ch; text-wrap: pretty; }
 
   /* Scrollbar */
   ::-webkit-scrollbar { width: 6px; }
@@ -402,7 +403,7 @@
   .mobile-menu-btn:hover { border-color: var(--border-strong); background: var(--surface3); }
   .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 150; }
 
-  @media (max-width: 1080px) {
+  @media (max-width: 1200px) {
     .list-header { display: none; }
     .assignment-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
     .assignment-row > .assignment-title { flex: 1 1 calc(100% - 50px); order: 1; white-space: normal; }
@@ -1253,7 +1254,7 @@ function renderDashboard() {
         </div>
         <div class="focus-title">${focus.title}</div>
         <div class="focus-meta">
-          ${course ? `<span class="course-tag" style="background:${color}22;color:${color}">${course.code}</span>` : ''}
+          ${course ? `<span class="course-tag" style="background:${color}22;color:${color};--cc:${color}">${course.code}</span>` : ''}
           ${typeBadge(focus)}
           <span class="focus-due">${dueStr}</span>
           ${focusOverdue ? `<button class="focus-skip" onclick="event.stopPropagation();markMissed('${focus.id}')" title="Can't make up — mark missed">Can't make up — mark missed</button>` : ''}
@@ -1426,7 +1427,7 @@ function renderCourses() {
           <div class="course-card-header">
             <div>
               <div class="course-name">${c.name}</div>
-              <div class="course-code" style="color:${c.color}">${c.code}</div>
+              <div class="course-code" style="color:${c.color};--cc:${c.color}">${c.code}</div>
             </div>
             <div class="course-card-actions">
               <button class="btn btn-ghost btn-sm" onclick="openCourseModal('${c.id}')">Edit</button>
@@ -1440,7 +1441,7 @@ function renderCourses() {
           </div>
           ${c.desc ? `<div class="course-desc">${c.desc}</div>` : ''}
           <div class="course-stats">
-            <div class="course-stat"><div class="course-stat-val" style="color:${c.color}">${total}</div><div class="course-stat-lbl">Total</div></div>
+            <div class="course-stat"><div class="course-stat-val" style="color:${c.color};--cc:${c.color}">${total}</div><div class="course-stat-lbl">Total</div></div>
             <div class="course-stat"><div class="course-stat-val" style="color:var(--warn)">${pending}</div><div class="course-stat-lbl">Pending</div></div>
             <div class="course-stat"><div class="course-stat-val" style="color:var(--success)">${done}</div><div class="course-stat-lbl">Done</div></div>
           </div>
@@ -1556,7 +1557,7 @@ function renderInstructors() {
         <div>
           <div class="prof-name">${prof.name}</div>
           <div class="prof-sub">${prof.title}</div>
-          <div class="prof-tags">${prof.tags.map(t => `<span class="prof-tag" style="background:${color}20;color:${color}">${t}</span>`).join('')}</div>
+          <div class="prof-tags">${prof.tags.map(t => `<span class="prof-tag" style="background:${color}20;color:${color};--cc:${color}">${t}</span>`).join('')}</div>
         </div>
         <div style="text-align:right;flex-shrink:0">
           <div class="prof-badge" style="background:${color}1A;color:${color};border:1px solid ${color}44">${course ? course.code : prof.courseId}</div>
@@ -1708,7 +1709,7 @@ function assignmentRow(a) {
   return `<div class="assignment-row ${isOverdue ? 'overdue' : ''} ${isSoon ? 'due-soon' : ''} ${done ? 'done' : ''} ${miss ? 'missed' : ''}" style="--row:${course ? course.color : 'var(--border)'}" onclick="openEditModal('${a.id}')">
     ${checkCell}
     <div class="assignment-title ${done ? 'strikethrough' : ''} ${miss ? 'missed-text' : ''}">${a.title}</div>
-    ${course ? `<span class="course-tag" style="background:${course.color}22;color:${course.color}">${course.code}</span>` : '<span class="course-tag">—</span>'}
+    ${course ? `<span class="course-tag" style="background:${course.color}22;color:${course.color};--cc:${course.color}">${course.code}</span>` : '<span class="course-tag">—</span>'}
     ${typeBadge(a)}
     ${dueCell}
     <span style="display:flex;align-items:center;gap:5px"><span class="priority-dot" style="background:${prioColor}"></span><span style="font-size:11px;color:var(--muted);text-transform:capitalize">${a.priority||'—'}</span></span>
